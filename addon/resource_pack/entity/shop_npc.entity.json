@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "econ:shop_npc",
+      "materials": {
+        "default": "villager_v2",
+        "masked": "villager_v2_masked"
+      },
+      "textures": {
+        "skin": "textures/entity/villager2/villager",
+        "plains": "textures/entity/villager2/biomes/biome_plains"
+      },
+      "geometry": {
+        "default": "geometry.villager_v2"
+      },
+      "scripts": {
+        "scale": "0.9375",
+        "animate": [
+          "general",
+          { "baby_transform": "query.is_baby" }
+        ]
+      },
+      "animations": {
+        "general": "animation.villager.general",
+        "baby_transform": "animation.villager.baby_transform"
+      },
+      "render_controllers": [
+        "controller.render.econ_shop_npc_skin",
+        "controller.render.econ_shop_npc_clothes"
+      ],
+      "enable_attachables": false
+    }
+  }
+}

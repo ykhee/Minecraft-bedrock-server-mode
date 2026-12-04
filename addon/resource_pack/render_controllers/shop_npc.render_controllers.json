@@ -1,0 +1,15 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.econ_shop_npc_skin": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.skin"]
+    },
+    "controller.render.econ_shop_npc_clothes": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.masked" }],
+      "textures": ["Texture.plains"]
+    }
+  }
+}

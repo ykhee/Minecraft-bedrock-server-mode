@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "경제 서버 (행동 팩)",
+    "description": "6인 경제 서버: 돈, 상점, 땅 보호, 귀환권, 인벤토리 저장권",
+    "uuid": "493bccef-6f31-40e2-bfa1-e99a54541a76",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4ce3d28d-e8b8-42bb-ab0e-223aaa09f20b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "ea96ad16-e430-475b-b997-5cdb1fe460df",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3fe8ef80-c7eb-47db-94df-94c9c1f10117",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.11.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.3.0"
+    }
+  ]
+}

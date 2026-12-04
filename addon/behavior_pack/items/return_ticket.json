@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "econ:return_ticket",
+      "menu_category": { "category": "items" }
+    },
+    "components": {
+      "minecraft:display_name": { "value": "귀환권" },
+      "minecraft:icon": "econ_paper",
+      "minecraft:max_stack_size": 64,
+      "minecraft:food": { "nutrition": 0, "saturation_modifier": 0, "can_always_eat": true },
+      "minecraft:use_modifiers": { "use_duration": 3, "movement_modifier": 0.35 },
+      "minecraft:use_animation": "eat"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "resource_pack_name": "econ_server",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "econ_paper": { "textures": ["textures/items/paper"] },
+    "econ_book": { "textures": ["textures/items/book_normal"] }
+  }
+}

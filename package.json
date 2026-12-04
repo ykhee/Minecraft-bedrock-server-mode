@@ -1,0 +1,22 @@
+{
+  "name": "econ-server-addon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "마인크래프트 베드락 6인 경제 서버 애드온 (행동 팩 + 리소스 팩 + 스크립트)",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "check": "npm run build && node tools/check_addon.mjs",
+    "package": "npm run build && node tools/check_addon.mjs && python3 tools/package_addon.py",
+    "prompt": "python3 tools/make_prompt.py"
+  },
+  "devDependencies": {
+    "@minecraft/server": "2.11.0",
+    "@minecraft/server-ui": "2.3.0",
+    "@minecraft/vanilla-data": "1.26.60",
+    "@minecraft/bedrock-schemas": "1.26.60",
+    "ajv": "8.20.0",
+    "typescript": "5.9.3"
+  }
+}

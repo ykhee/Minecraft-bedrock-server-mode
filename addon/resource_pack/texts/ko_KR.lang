@@ -1,0 +1,2 @@
+entity.econ:shop_npc.name=상점 주인
+action.interact.econ_shop=상점 열기
