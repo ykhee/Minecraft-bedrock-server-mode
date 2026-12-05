@@ -8,7 +8,6 @@ import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.item.ItemStack;
 
 /** 인벤토리 도우미. 인벤토리는 핫바 + 가방 36칸 (갑옷·왼손 제외) */
@@ -31,7 +30,11 @@ public final class Inv {
         p.getInventory().add(s);
         int left = s.getCount();
         if (left > 0) {
-            p.drop(s, false, Prediction.SERVER_ONLY);
+            net.minecraft.world.entity.item.ItemEntity drop = p.createItemStackToDrop(s, false, false);
+            if (drop != null) {
+                drop.setNoPickUpDelay();
+                p.level().addFreshEntity(drop);
+            }
         }
         p.inventoryMenu.broadcastChanges();
         return left;
