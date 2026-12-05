@@ -10,7 +10,11 @@ import econ.ui.Ui;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.scores.PlayerTeam;
 
 /**
  * 관리자 목록: Config의 ADMIN_NAMES(관리자가 될 수 있는 사람), ADMIN_REMOVERS(관리자 권한을 없앨 수 있는 사람).
@@ -53,6 +57,7 @@ public final class AdminAccess {
         if (p != null) {
             p.removeTag(Config.ADMIN_TAG);
             states.put(key, AdminRules.State.OFF);
+            showLabel(p, false);
             if (p != by) p.sendSystemMessage(Ui.text("§e관리자가 내 관리자 권한을 뺐어요."));
         } else {
             states.put(key, AdminRules.State.PENDING);
@@ -74,6 +79,7 @@ public final class AdminAccess {
                 else states.remove(key);
                 State.markDirty();
             }
+            showLabel(p, isAdmin(p));
             switch (d.event()) {
                 case NOT_LISTED -> Log.add("관리자", List.of(name), "관리자 목록에 없는 " + name + "의 관리자 태그를 지움");
                 case GRANTED -> Log.add("관리자", List.of(name), name + "이(가) 관리자가 됨");
@@ -81,6 +87,29 @@ public final class AdminAccess {
                 default -> { }
             }
         }
+    }
+
+    /** 관리자 이름 앞에 붙는 표시 (머리 위 이름표, 채팅, Tab 목록) */
+    public static final String LABEL = "[관리자] ";
+    /** 표시를 붙이는 데 쓰는 팀 이름 */
+    static final String TEAM = "관리자";
+
+    /** 관리자는 [관리자] 팀에 넣고, 관리자가 아니면 빼요. 원래 게임의 팀 머리말 기능이라 모드 없는 친구에게도 보여요 */
+    private static void showLabel(ServerPlayer p, boolean admin) {
+        ServerScoreboard board = EconMod.server().getScoreboard();
+        PlayerTeam team = board.getPlayerTeam(TEAM);
+        String who = p.getScoreboardName();
+        if (team == null) {
+            if (!admin) return;
+            team = board.addPlayerTeam(TEAM);
+        }
+        if (!LABEL.equals(team.getPlayerPrefix().getString())) {
+            team.setDisplayName(Component.literal(TEAM));
+            team.setPlayerPrefix(Component.literal(LABEL).withStyle(ChatFormatting.GOLD));
+        }
+        PlayerTeam now = board.getPlayersTeam(who);
+        if (admin && now != team) board.addPlayerToTeam(who, team);
+        else if (!admin && now == team) board.removePlayerFromTeam(who, team);
     }
 
     public static void setup() {

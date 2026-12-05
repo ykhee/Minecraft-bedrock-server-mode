@@ -65,11 +65,23 @@ export function removeAdmin(by: Player, name: string): void {
   const p = world.getAllPlayers().find((x) => x.name.toLowerCase() === key);
   if (p) {
     p.removeTag(ADMIN_TAG);
+    showLabel(p, false);
     states[key] = "off";
     if (p.id !== by.id) p.sendMessage("§e관리자가 내 관리자 권한을 뺐어요.");
   } else states[key] = "pending";
   saveStates(states);
   addLog("관리자", [by.name, name], `${by.name}이(가) ${name}의 관리자 권한을 뺌${p ? "" : " (다음 접속 때 적용)"}`);
+}
+
+/** 관리자 이름 앞에 붙는 표시 (머리 위 이름표) */
+export const ADMIN_LABEL = "§6[관리자]§r ";
+
+/** 관리자는 머리 위 이름표에 [관리자]를 붙이고, 관리자가 아니면 원래 이름으로 돌려요 */
+function showLabel(p: Player, admin: boolean): void {
+  const want = admin ? ADMIN_LABEL + p.name : p.name;
+  // 관리자 표시가 아닌 다른 이름표(다른 기능이 붙인 것)는 건드리지 않아요
+  if (!admin && !p.nameTag.startsWith(ADMIN_LABEL)) return;
+  if (p.nameTag !== want) p.nameTag = want;
 }
 
 function syncAccess(): void {
@@ -86,6 +98,7 @@ function syncAccess(): void {
         else delete states[key];
         changed = true;
       }
+      showLabel(p, isEconAdmin(p));
       if (d.event === "not_listed") addLog("관리자", [p.name], `관리자 목록에 없는 ${p.name}의 관리자 태그를 지움`);
       else if (d.event === "granted") addLog("관리자", [p.name], `${p.name}이(가) 관리자가 됨`);
       else if (d.event === "restored") addLog("관리자", [p.name], `${p.name}의 관리자 태그가 메뉴가 아닌 방법으로 빠져서 다시 붙임`);
