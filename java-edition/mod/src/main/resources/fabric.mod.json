@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "econ",
+  "version": "${version}",
+  "name": "경제 서버 (Economy Server)",
+  "description": "친구들과 하는 경제 서버: 돈, 상점, 땅 보호. 서버에만 설치하면 돼요.",
+  "authors": ["ykhee"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["econ.EconMod"]
+  },
+  "mixins": ["econ.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "fabric-api": "*",
+    "java": ">=25"
+  }
+}

@@ -1,0 +1,2647 @@
+{
+ "//": "make_prices_json.mjs 로 베드락 가격 데이터에서 만든 파일이에요. 직접 고치지 말고 베드락 쪽 prices.ts를 고친 뒤 다시 만들어요.",
+ "landPricePerBlock": 3000,
+ "landRefundRate": 0.75,
+ "enchantBonusPerLevel": 0.2,
+ "special": {
+  "returnTicket": {
+   "id": "econ:return_ticket",
+   "name": "귀환권",
+   "buy": 30000
+  },
+  "inventoryTicket": {
+   "id": "econ:inventory_ticket",
+   "name": "인벤토리 저장권",
+   "buy": 90000
+  },
+  "landTicket": {
+   "id": "econ:land_ticket",
+   "name": "땅 소유권",
+   "buy": 30000
+  }
+ },
+ "guidebooks": [
+  {
+   "id": "econ:guide_commands",
+   "name": "명령어 북"
+  },
+  {
+   "id": "econ:guide_shop",
+   "name": "상점 북"
+  },
+  {
+   "id": "econ:guide_items",
+   "name": "특별 아이템 설명서"
+  }
+ ],
+ "rare": [
+  {
+   "id": "minecraft:elytra",
+   "name": "겉날개"
+  },
+  {
+   "id": "minecraft:dragon_egg",
+   "name": "드래곤 알"
+  },
+  {
+   "id": "minecraft:dragon_head",
+   "name": "드래곤 머리"
+  },
+  {
+   "id": "minecraft:enchanted_golden_apple",
+   "name": "마법이 부여된 황금 사과"
+  }
+ ],
+ "sell": [
+  {
+   "id": "mineral",
+   "name": "광물",
+   "items": [
+    {
+     "id": "minecraft:coal",
+     "name": "석탄",
+     "sell": 200,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:raw_copper",
+     "name": "구리 원석",
+     "sell": 150,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:copper_ingot",
+     "name": "구리 주괴",
+     "sell": 170,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:raw_iron",
+     "name": "철 원석",
+     "sell": 500,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:iron_ingot",
+     "name": "철 주괴",
+     "sell": 580,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:raw_gold",
+     "name": "금 원석",
+     "sell": 1500,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:gold_ingot",
+     "name": "금 주괴",
+     "sell": 1730,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:gold_nugget",
+     "name": "금 조각",
+     "sell": 175,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:iron_nugget",
+     "name": "철 조각",
+     "sell": 59,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:copper_nugget",
+     "name": "구리 조각",
+     "sell": 17,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:diamond",
+     "name": "다이아몬드",
+     "sell": 6000,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:emerald",
+     "name": "에메랄드",
+     "sell": 1000,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:lapis_lazuli",
+     "name": "청금석",
+     "sell": 200,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:redstone",
+     "name": "레드스톤 가루",
+     "sell": 150,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:quartz",
+     "name": "네더 석영",
+     "sell": 150,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:amethyst_shard",
+     "name": "자수정 조각",
+     "sell": 200,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:ancient_debris",
+     "name": "고대 잔해",
+     "sell": 10000,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:netherite_scrap",
+     "name": "네더라이트 조각",
+     "sell": 11500,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:netherite_ingot",
+     "name": "네더라이트 주괴",
+     "sell": 60860,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:flint",
+     "name": "부싯돌",
+     "sell": 80,
+     "group": "광물"
+    },
+    {
+     "id": "minecraft:coal_ore",
+     "name": "석탄 광석",
+     "sell": 200,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:deepslate_coal_ore",
+     "name": "심층암 석탄 광석",
+     "sell": 200,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:copper_ore",
+     "name": "구리 광석",
+     "sell": 500,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:deepslate_copper_ore",
+     "name": "심층암 구리 광석",
+     "sell": 500,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:iron_ore",
+     "name": "철 광석",
+     "sell": 500,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:deepslate_iron_ore",
+     "name": "심층암 철 광석",
+     "sell": 500,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:gold_ore",
+     "name": "금 광석",
+     "sell": 1500,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:deepslate_gold_ore",
+     "name": "심층암 금 광석",
+     "sell": 1500,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:diamond_ore",
+     "name": "다이아몬드 광석",
+     "sell": 6000,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:deepslate_diamond_ore",
+     "name": "심층암 다이아몬드 광석",
+     "sell": 6000,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:emerald_ore",
+     "name": "에메랄드 광석",
+     "sell": 1000,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:deepslate_emerald_ore",
+     "name": "심층암 에메랄드 광석",
+     "sell": 1000,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:lapis_ore",
+     "name": "청금석 광석",
+     "sell": 1200,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:deepslate_lapis_ore",
+     "name": "심층암 청금석 광석",
+     "sell": 1200,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:redstone_ore",
+     "name": "레드스톤 광석",
+     "sell": 700,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:deepslate_redstone_ore",
+     "name": "심층암 레드스톤 광석",
+     "sell": 700,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:nether_gold_ore",
+     "name": "네더 금 광석",
+     "sell": 1500,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:nether_quartz_ore",
+     "name": "네더 석영 광석",
+     "sell": 150,
+     "group": "광석 블록"
+    },
+    {
+     "id": "minecraft:coal_block",
+     "name": "석탄 블록",
+     "sell": 1980,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:iron_block",
+     "name": "철 블록",
+     "sell": 5740,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:gold_block",
+     "name": "금 블록",
+     "sell": 17130,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:copper_block",
+     "name": "구리 블록",
+     "sell": 1680,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:exposed_copper",
+     "name": "약간 산화된 구리 블록",
+     "sell": 1680,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:weathered_copper",
+     "name": "풍화된 구리 블록",
+     "sell": 1680,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:oxidized_copper",
+     "name": "산화된 구리 블록",
+     "sell": 1680,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:waxed_copper_block",
+     "name": "밀랍칠한 구리 블록",
+     "sell": 1680,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:waxed_exposed_copper",
+     "name": "밀랍칠한 약간 산화된 구리 블록",
+     "sell": 1680,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:waxed_weathered_copper",
+     "name": "밀랍칠한 풍화된 구리 블록",
+     "sell": 1680,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:waxed_oxidized_copper",
+     "name": "밀랍칠한 산화된 구리 블록",
+     "sell": 1680,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:diamond_block",
+     "name": "다이아몬드 블록",
+     "sell": 59400,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:emerald_block",
+     "name": "에메랄드 블록",
+     "sell": 9900,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:lapis_block",
+     "name": "청금석 블록",
+     "sell": 1980,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:redstone_block",
+     "name": "레드스톤 블록",
+     "sell": 1490,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:netherite_block",
+     "name": "네더라이트 블록",
+     "sell": 602510,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:amethyst_block",
+     "name": "자수정 블록",
+     "sell": 880,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:raw_iron_block",
+     "name": "철 원석 블록",
+     "sell": 4950,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:raw_gold_block",
+     "name": "금 원석 블록",
+     "sell": 14850,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:raw_copper_block",
+     "name": "구리 원석 블록",
+     "sell": 1490,
+     "group": "광물 블록"
+    },
+    {
+     "id": "minecraft:stone",
+     "name": "돌",
+     "sell": 60,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:cobblestone",
+     "name": "조약돌",
+     "sell": 50,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:mossy_cobblestone",
+     "name": "이끼 낀 조약돌",
+     "sell": 60,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:granite",
+     "name": "화강암",
+     "sell": 50,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:diorite",
+     "name": "섬록암",
+     "sell": 50,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:andesite",
+     "name": "안산암",
+     "sell": 50,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:deepslate",
+     "name": "심층암",
+     "sell": 90,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:cobbled_deepslate",
+     "name": "심층암 조약돌",
+     "sell": 80,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:tuff",
+     "name": "응회암",
+     "sell": 60,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:calcite",
+     "name": "방해석",
+     "sell": 80,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:dripstone_block",
+     "name": "점적석 블록",
+     "sell": 60,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:pointed_dripstone",
+     "name": "뾰족한 점적석",
+     "sell": 60,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:obsidian",
+     "name": "흑요석",
+     "sell": 400,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:crying_obsidian",
+     "name": "우는 흑요석",
+     "sell": 800,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:netherrack",
+     "name": "네더랙",
+     "sell": 20,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:basalt",
+     "name": "현무암",
+     "sell": 50,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:blackstone",
+     "name": "흑암",
+     "sell": 60,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:end_stone",
+     "name": "엔드 스톤",
+     "sell": 80,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:magma_block",
+     "name": "마그마 블록",
+     "sell": 150,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:sandstone",
+     "name": "사암",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:red_sandstone",
+     "name": "붉은 사암",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:terracotta",
+     "name": "테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:white_terracotta",
+     "name": "하얀색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:orange_terracotta",
+     "name": "주황색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:magenta_terracotta",
+     "name": "자홍색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:light_blue_terracotta",
+     "name": "하늘색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:yellow_terracotta",
+     "name": "노란색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:lime_terracotta",
+     "name": "연두색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:pink_terracotta",
+     "name": "분홍색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:gray_terracotta",
+     "name": "회색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:light_gray_terracotta",
+     "name": "회백색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:cyan_terracotta",
+     "name": "청록색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:purple_terracotta",
+     "name": "보라색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:blue_terracotta",
+     "name": "파란색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:brown_terracotta",
+     "name": "갈색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:green_terracotta",
+     "name": "초록색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:red_terracotta",
+     "name": "빨간색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:black_terracotta",
+     "name": "검은색 테라코타",
+     "sell": 100,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:glowstone",
+     "name": "발광석",
+     "sell": 200,
+     "group": "자연 돌"
+    },
+    {
+     "id": "minecraft:dirt",
+     "name": "흙",
+     "sell": 30,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:coarse_dirt",
+     "name": "거친 흙",
+     "sell": 30,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:rooted_dirt",
+     "name": "뿌리 내린 흙",
+     "sell": 40,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:grass_block",
+     "name": "잔디 블록",
+     "sell": 50,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:podzol",
+     "name": "회백토",
+     "sell": 50,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:mycelium",
+     "name": "균사체",
+     "sell": 60,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:mud",
+     "name": "진흙",
+     "sell": 30,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:sand",
+     "name": "모래",
+     "sell": 30,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:red_sand",
+     "name": "붉은 모래",
+     "sell": 30,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:gravel",
+     "name": "자갈",
+     "sell": 30,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:clay_ball",
+     "name": "점토 덩어리",
+     "sell": 40,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:clay",
+     "name": "점토 블록",
+     "sell": 140,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:soul_sand",
+     "name": "영혼 모래",
+     "sell": 40,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:soul_soil",
+     "name": "영혼 흙",
+     "sell": 40,
+     "group": "흙 종류"
+    },
+    {
+     "id": "minecraft:moss_block",
+     "name": "이끼 블록",
+     "sell": 30,
+     "group": "흙 종류"
+    }
+   ]
+  },
+  {
+   "id": "crop",
+   "name": "농작물",
+   "items": [
+    {
+     "id": "minecraft:wheat",
+     "name": "밀",
+     "sell": 70,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:carrot",
+     "name": "당근",
+     "sell": 50,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:potato",
+     "name": "감자",
+     "sell": 50,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:poisonous_potato",
+     "name": "독이 있는 감자",
+     "sell": 20,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:beetroot",
+     "name": "비트",
+     "sell": 60,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:melon_slice",
+     "name": "수박 조각",
+     "sell": 30,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:melon",
+     "name": "수박",
+     "sell": 250,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:pumpkin",
+     "name": "호박",
+     "sell": 150,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:chorus_fruit",
+     "name": "코러스 열매",
+     "sell": 60,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:sugar_cane",
+     "name": "사탕수수",
+     "sell": 40,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:bamboo",
+     "name": "대나무",
+     "sell": 10,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:cactus",
+     "name": "선인장",
+     "sell": 30,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:cocoa_beans",
+     "name": "코코아 콩",
+     "sell": 40,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:nether_wart",
+     "name": "네더 사마귀",
+     "sell": 40,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:sweet_berries",
+     "name": "달콤한 열매",
+     "sell": 30,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:glow_berries",
+     "name": "발광 열매",
+     "sell": 40,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:apple",
+     "name": "사과",
+     "sell": 150,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:wheat_seeds",
+     "name": "밀 씨앗",
+     "sell": 10,
+     "group": "씨앗"
+    },
+    {
+     "id": "minecraft:beetroot_seeds",
+     "name": "비트 씨앗",
+     "sell": 10,
+     "group": "씨앗"
+    },
+    {
+     "id": "minecraft:melon_seeds",
+     "name": "수박 씨앗",
+     "sell": 10,
+     "group": "씨앗"
+    },
+    {
+     "id": "minecraft:pumpkin_seeds",
+     "name": "호박 씨앗",
+     "sell": 10,
+     "group": "씨앗"
+    },
+    {
+     "id": "minecraft:torchflower_seeds",
+     "name": "횃불꽃 씨앗",
+     "sell": 300,
+     "group": "씨앗"
+    },
+    {
+     "id": "minecraft:pitcher_pod",
+     "name": "Pitcher Pod",
+     "sell": 300,
+     "group": "씨앗"
+    },
+    {
+     "id": "minecraft:torchflower",
+     "name": "횃불꽃",
+     "sell": 300,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:pitcher_plant",
+     "name": "Pitcher Plant",
+     "sell": 300,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:wither_rose",
+     "name": "위더 장미",
+     "sell": 200,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:dandelion",
+     "name": "민들레",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:poppy",
+     "name": "양귀비",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:blue_orchid",
+     "name": "파란 난초",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:allium",
+     "name": "파꽃",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:azure_bluet",
+     "name": "선애기별꽃",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:red_tulip",
+     "name": "빨간색 튤립",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:orange_tulip",
+     "name": "주황색 튤립",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:white_tulip",
+     "name": "하얀색 튤립",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:pink_tulip",
+     "name": "분홍색 튤립",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:oxeye_daisy",
+     "name": "데이지",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:cornflower",
+     "name": "수레국화",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:lily_of_the_valley",
+     "name": "은방울꽃",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:sunflower",
+     "name": "해바라기",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:lilac",
+     "name": "라일락",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:rose_bush",
+     "name": "장미 덤불",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:peony",
+     "name": "작약",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:pink_petals",
+     "name": "분홍 꽃잎",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:wildflowers",
+     "name": "들꽃",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:open_eyeblossom",
+     "name": "눈꽃 (열림)",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:closed_eyeblossom",
+     "name": "눈꽃 (닫힘)",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:cactus_flower",
+     "name": "선인장 꽃",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:golden_dandelion",
+     "name": "황금 민들레",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:spore_blossom",
+     "name": "포자 꽃",
+     "sell": 20,
+     "group": "꽃"
+    },
+    {
+     "id": "minecraft:oak_sapling",
+     "name": "참나무 묘목",
+     "sell": 20,
+     "group": "묘목"
+    },
+    {
+     "id": "minecraft:spruce_sapling",
+     "name": "가문비나무 묘목",
+     "sell": 20,
+     "group": "묘목"
+    },
+    {
+     "id": "minecraft:birch_sapling",
+     "name": "자작나무 묘목",
+     "sell": 20,
+     "group": "묘목"
+    },
+    {
+     "id": "minecraft:jungle_sapling",
+     "name": "정글 나무 묘목",
+     "sell": 20,
+     "group": "묘목"
+    },
+    {
+     "id": "minecraft:acacia_sapling",
+     "name": "아카시아나무 묘목",
+     "sell": 20,
+     "group": "묘목"
+    },
+    {
+     "id": "minecraft:dark_oak_sapling",
+     "name": "짙은 참나무 묘목",
+     "sell": 20,
+     "group": "묘목"
+    },
+    {
+     "id": "minecraft:cherry_sapling",
+     "name": "벚나무 묘목",
+     "sell": 20,
+     "group": "묘목"
+    },
+    {
+     "id": "minecraft:pale_oak_sapling",
+     "name": "창백한 참나무 묘목",
+     "sell": 20,
+     "group": "묘목"
+    },
+    {
+     "id": "minecraft:poplar_sapling",
+     "name": "포플러 묘목",
+     "sell": 20,
+     "group": "묘목"
+    },
+    {
+     "id": "minecraft:mangrove_propagule",
+     "name": "맹그로브 번식체",
+     "sell": 20,
+     "group": "묘목"
+    }
+   ]
+  },
+  {
+   "id": "monster",
+   "name": "몬스터",
+   "items": [
+    {
+     "id": "minecraft:rotten_flesh",
+     "name": "썩은 살점",
+     "sell": 50,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:spider_eye",
+     "name": "거미 눈",
+     "sell": 150,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:gunpowder",
+     "name": "화약",
+     "sell": 250,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:bone",
+     "name": "뼈",
+     "sell": 100,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:string",
+     "name": "실",
+     "sell": 80,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:bow",
+     "name": "활",
+     "sell": 280,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:arrow",
+     "name": "화살 (물약 화살 포함)",
+     "sell": 30,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:tipped_arrow",
+     "name": "물약 화살",
+     "sell": 30,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:ghast_tear",
+     "name": "가스트 눈물",
+     "sell": 1500,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:blaze_rod",
+     "name": "블레이즈 막대",
+     "sell": 600,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:blaze_powder",
+     "name": "블레이즈 가루",
+     "sell": 350,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:breeze_rod",
+     "name": "브리즈 막대",
+     "sell": 500,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:slime_ball",
+     "name": "슬라임 볼",
+     "sell": 150,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:magma_cream",
+     "name": "마그마 크림",
+     "sell": 580,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:ender_pearl",
+     "name": "엔더 진주",
+     "sell": 400,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:phantom_membrane",
+     "name": "팬텀 막",
+     "sell": 300,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:shulker_shell",
+     "name": "셜커 껍데기",
+     "sell": 2000,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:totem_of_undying",
+     "name": "불사의 토템",
+     "sell": 4000,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:nether_star",
+     "name": "네더의 별",
+     "sell": 50000,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:prismarine_shard",
+     "name": "프리즈머린 조각",
+     "sell": 100,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:prismarine_crystals",
+     "name": "프리즈머린 수정",
+     "sell": 100,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:nautilus_shell",
+     "name": "앵무조개 껍데기",
+     "sell": 600,
+     "group": "몬스터"
+    },
+    {
+     "id": "minecraft:zombie_head",
+     "name": "좀비 머리",
+     "sell": 3000,
+     "group": "머리"
+    },
+    {
+     "id": "minecraft:creeper_head",
+     "name": "크리퍼 머리",
+     "sell": 3000,
+     "group": "머리"
+    },
+    {
+     "id": "minecraft:piglin_head",
+     "name": "피글린 머리",
+     "sell": 3000,
+     "group": "머리"
+    },
+    {
+     "id": "minecraft:skeleton_skull",
+     "name": "스켈레톤 해골",
+     "sell": 3000,
+     "group": "머리"
+    },
+    {
+     "id": "minecraft:wither_skeleton_skull",
+     "name": "위더 스켈레톤 해골",
+     "sell": 5000,
+     "group": "머리"
+    },
+    {
+     "id": "minecraft:player_head",
+     "name": "플레이어 머리",
+     "sell": 3000,
+     "group": "머리"
+    }
+   ]
+  },
+  {
+   "id": "weapon",
+   "name": "무기",
+   "items": [
+    {
+     "id": "minecraft:wooden_sword",
+     "name": "나무 검",
+     "sell": 20,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:stone_sword",
+     "name": "돌 검",
+     "sell": 120,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:copper_sword",
+     "name": "구리 검",
+     "sell": 390,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:iron_sword",
+     "name": "철 검",
+     "sell": 1330,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:golden_sword",
+     "name": "황금 검",
+     "sell": 3980,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:diamond_sword",
+     "name": "다이아몬드 검",
+     "sell": 13800,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:netherite_sword",
+     "name": "네더라이트 검",
+     "sell": 85860,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:wooden_axe",
+     "name": "나무 도끼",
+     "sell": 30,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:stone_axe",
+     "name": "돌 도끼",
+     "sell": 170,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:copper_axe",
+     "name": "구리 도끼",
+     "sell": 590,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:iron_axe",
+     "name": "철 도끼",
+     "sell": 2000,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:golden_axe",
+     "name": "황금 도끼",
+     "sell": 5970,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:diamond_axe",
+     "name": "다이아몬드 도끼",
+     "sell": 20700,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:netherite_axe",
+     "name": "네더라이트 도끼",
+     "sell": 93790,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:wooden_pickaxe",
+     "name": "나무 곡괭이",
+     "sell": 30,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:stone_pickaxe",
+     "name": "돌 곡괭이",
+     "sell": 170,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:copper_pickaxe",
+     "name": "구리 곡괭이",
+     "sell": 590,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:iron_pickaxe",
+     "name": "철 곡괭이",
+     "sell": 2000,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:golden_pickaxe",
+     "name": "황금 곡괭이",
+     "sell": 5970,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:diamond_pickaxe",
+     "name": "다이아몬드 곡괭이",
+     "sell": 20700,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:netherite_pickaxe",
+     "name": "네더라이트 곡괭이",
+     "sell": 93790,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:wooden_shovel",
+     "name": "나무 삽",
+     "sell": 10,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:stone_shovel",
+     "name": "돌 삽",
+     "sell": 60,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:copper_shovel",
+     "name": "구리 삽",
+     "sell": 200,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:iron_shovel",
+     "name": "철 삽",
+     "sell": 670,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:golden_shovel",
+     "name": "황금 삽",
+     "sell": 1990,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:diamond_shovel",
+     "name": "다이아몬드 삽",
+     "sell": 6900,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:netherite_shovel",
+     "name": "네더라이트 삽",
+     "sell": 77920,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:wooden_hoe",
+     "name": "나무 괭이",
+     "sell": 20,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:stone_hoe",
+     "name": "돌 괭이",
+     "sell": 120,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:copper_hoe",
+     "name": "구리 괭이",
+     "sell": 390,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:iron_hoe",
+     "name": "철 괭이",
+     "sell": 1330,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:golden_hoe",
+     "name": "황금 괭이",
+     "sell": 3980,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:diamond_hoe",
+     "name": "다이아몬드 괭이",
+     "sell": 13800,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:netherite_hoe",
+     "name": "네더라이트 괭이",
+     "sell": 85860,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:wooden_spear",
+     "name": "나무 창",
+     "sell": 10,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:stone_spear",
+     "name": "돌 창",
+     "sell": 60,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:copper_spear",
+     "name": "구리 창",
+     "sell": 200,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:iron_spear",
+     "name": "철 창",
+     "sell": 670,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:golden_spear",
+     "name": "황금 창",
+     "sell": 1990,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:diamond_spear",
+     "name": "다이아몬드 창",
+     "sell": 6900,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:netherite_spear",
+     "name": "네더라이트 창",
+     "sell": 77920,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:leather_helmet",
+     "name": "가죽 모자",
+     "sell": 860,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:chainmail_helmet",
+     "name": "사슬 투구",
+     "sell": 800,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:copper_helmet",
+     "name": "구리 투구",
+     "sell": 980,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:iron_helmet",
+     "name": "철 투구",
+     "sell": 3340,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:golden_helmet",
+     "name": "황금 투구",
+     "sell": 9950,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:diamond_helmet",
+     "name": "다이아몬드 투구",
+     "sell": 34500,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:netherite_helmet",
+     "name": "네더라이트 투구",
+     "sell": 109660,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:leather_chestplate",
+     "name": "가죽 튜닉",
+     "sell": 1380,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:chainmail_chestplate",
+     "name": "사슬 흉갑",
+     "sell": 1300,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:copper_chestplate",
+     "name": "구리 흉갑",
+     "sell": 1560,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:iron_chestplate",
+     "name": "철 흉갑",
+     "sell": 5340,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:golden_chestplate",
+     "name": "황금 흉갑",
+     "sell": 15920,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:diamond_chestplate",
+     "name": "다이아몬드 흉갑",
+     "sell": 55200,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:netherite_chestplate",
+     "name": "네더라이트 흉갑",
+     "sell": 133470,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:leather_leggings",
+     "name": "가죽 바지",
+     "sell": 1210,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:chainmail_leggings",
+     "name": "사슬 레깅스",
+     "sell": 1150,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:copper_leggings",
+     "name": "구리 레깅스",
+     "sell": 1370,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:iron_leggings",
+     "name": "철 레깅스",
+     "sell": 4670,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:golden_leggings",
+     "name": "황금 레깅스",
+     "sell": 13930,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:diamond_leggings",
+     "name": "다이아몬드 레깅스",
+     "sell": 48300,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:netherite_leggings",
+     "name": "네더라이트 레깅스",
+     "sell": 125530,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:leather_boots",
+     "name": "가죽 장화",
+     "sell": 690,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:chainmail_boots",
+     "name": "사슬 부츠",
+     "sell": 650,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:copper_boots",
+     "name": "구리 부츠",
+     "sell": 780,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:iron_boots",
+     "name": "철 부츠",
+     "sell": 2670,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:golden_boots",
+     "name": "황금 부츠",
+     "sell": 7960,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:diamond_boots",
+     "name": "다이아몬드 부츠",
+     "sell": 27600,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:netherite_boots",
+     "name": "네더라이트 부츠",
+     "sell": 101730,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:leather_horse_armor",
+     "name": "가죽 말 갑옷",
+     "sell": 1210,
+     "group": "말 갑옷"
+    },
+    {
+     "id": "minecraft:copper_horse_armor",
+     "name": "구리 말 갑옷",
+     "sell": 1370,
+     "group": "말 갑옷"
+    },
+    {
+     "id": "minecraft:iron_horse_armor",
+     "name": "철 말 갑옷",
+     "sell": 4670,
+     "group": "말 갑옷"
+    },
+    {
+     "id": "minecraft:golden_horse_armor",
+     "name": "황금 말 갑옷",
+     "sell": 13930,
+     "group": "말 갑옷"
+    },
+    {
+     "id": "minecraft:diamond_horse_armor",
+     "name": "다이아몬드 말 갑옷",
+     "sell": 48300,
+     "group": "말 갑옷"
+    },
+    {
+     "id": "minecraft:netherite_horse_armor",
+     "name": "네더라이트 말 갑옷",
+     "sell": 125530,
+     "group": "말 갑옷"
+    },
+    {
+     "id": "minecraft:shield",
+     "name": "방패",
+     "sell": 740,
+     "group": "기타 장비"
+    },
+    {
+     "id": "minecraft:crossbow",
+     "name": "쇠뇌",
+     "sell": 1250,
+     "group": "기타 장비"
+    },
+    {
+     "id": "minecraft:trident",
+     "name": "삼지창",
+     "sell": 15000,
+     "group": "기타 장비"
+    },
+    {
+     "id": "minecraft:mace",
+     "name": "철퇴",
+     "sell": 58080,
+     "group": "기타 장비"
+    },
+    {
+     "id": "minecraft:heavy_core",
+     "name": "무거운 코어",
+     "sell": 50000,
+     "group": "기타 장비"
+    },
+    {
+     "id": "minecraft:turtle_helmet",
+     "name": "거북 등딱지",
+     "sell": 1500,
+     "group": "기타 장비"
+    },
+    {
+     "id": "minecraft:wolf_armor",
+     "name": "늑대 갑옷",
+     "sell": 600,
+     "group": "기타 장비"
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "name": "음식",
+   "items": [
+    {
+     "id": "minecraft:beef",
+     "name": "날 소고기",
+     "sell": 120,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_beef",
+     "name": "스테이크",
+     "sell": 140,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:porkchop",
+     "name": "날 돼지고기",
+     "sell": 120,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_porkchop",
+     "name": "익힌 돼지고기",
+     "sell": 140,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:chicken",
+     "name": "날 닭고기",
+     "sell": 80,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_chicken",
+     "name": "익힌 닭고기",
+     "sell": 90,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:mutton",
+     "name": "날 양고기",
+     "sell": 100,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_mutton",
+     "name": "익힌 양고기",
+     "sell": 120,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:rabbit",
+     "name": "날 토끼고기",
+     "sell": 120,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_rabbit",
+     "name": "익힌 토끼고기",
+     "sell": 140,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cod",
+     "name": "날 대구",
+     "sell": 80,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_cod",
+     "name": "익힌 대구",
+     "sell": 90,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:salmon",
+     "name": "날 연어",
+     "sell": 100,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_salmon",
+     "name": "익힌 연어",
+     "sell": 120,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:tropical_fish",
+     "name": "열대어",
+     "sell": 80,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:pufferfish",
+     "name": "복어",
+     "sell": 80,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:bread",
+     "name": "빵",
+     "sell": 240,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cookie",
+     "name": "쿠키",
+     "sell": 30,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cake",
+     "name": "케이크",
+     "sell": 390,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:pumpkin_pie",
+     "name": "호박 파이",
+     "sell": 260,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:baked_potato",
+     "name": "구운 감자",
+     "sell": 60,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:dried_kelp",
+     "name": "말린 켈프",
+     "sell": 10,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:golden_carrot",
+     "name": "황금 당근",
+     "sell": 1668,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "name": "황금 사과",
+     "sell": 16090,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:mushroom_stew",
+     "name": "버섯 스튜",
+     "sell": 50,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:rabbit_stew",
+     "name": "토끼 스튜",
+     "sell": 310,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:beetroot_soup",
+     "name": "비트 수프",
+     "sell": 410,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:suspicious_stew",
+     "name": "수상한 스튜",
+     "sell": 70,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:honey_bottle",
+     "name": "꿀이 든 병",
+     "sell": 100,
+     "group": "음식"
+    }
+   ]
+  },
+  {
+   "id": "misc",
+   "name": "기타",
+   "items": [
+    {
+     "id": "minecraft:leather",
+     "name": "가죽",
+     "sell": 150,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:feather",
+     "name": "깃털",
+     "sell": 30,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:white_wool",
+     "name": "하얀색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:orange_wool",
+     "name": "주황색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:magenta_wool",
+     "name": "자홍색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:light_blue_wool",
+     "name": "하늘색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:yellow_wool",
+     "name": "노란색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:lime_wool",
+     "name": "연두색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:pink_wool",
+     "name": "분홍색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:gray_wool",
+     "name": "회색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:light_gray_wool",
+     "name": "회백색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:cyan_wool",
+     "name": "청록색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:purple_wool",
+     "name": "보라색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:blue_wool",
+     "name": "파란색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:brown_wool",
+     "name": "갈색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:green_wool",
+     "name": "초록색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:red_wool",
+     "name": "빨간색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:black_wool",
+     "name": "검은색 양털",
+     "sell": 50,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:egg",
+     "name": "달걀",
+     "sell": 30,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:blue_egg",
+     "name": "파란 달걀",
+     "sell": 30,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:brown_egg",
+     "name": "갈색 달걀",
+     "sell": 30,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:rabbit_hide",
+     "name": "토끼 가죽",
+     "sell": 40,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:rabbit_foot",
+     "name": "토끼 발",
+     "sell": 300,
+     "group": "동물 드롭"
+    },
+    {
+     "id": "minecraft:ink_sac",
+     "name": "먹물 주머니",
+     "sell": 50,
+     "group": "동물 드롭"
+    }
+   ]
+  },
+  {
+   "id": "guide",
+   "name": "가이드북",
+   "items": [
+    {
+     "id": "econ:guide_commands",
+     "name": "명령어 북",
+     "sell": 0,
+     "group": "가이드북"
+    },
+    {
+     "id": "econ:guide_shop",
+     "name": "상점 북",
+     "sell": 0,
+     "group": "가이드북"
+    },
+    {
+     "id": "econ:guide_items",
+     "name": "특별 아이템 설명서",
+     "sell": 0,
+     "group": "가이드북"
+    }
+   ]
+  }
+ ],
+ "buy": [
+  {
+   "id": "crop",
+   "name": "농작물",
+   "items": [
+    {
+     "id": "minecraft:carrot",
+     "name": "당근",
+     "buy": 63,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:potato",
+     "name": "감자",
+     "buy": 63,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:beetroot",
+     "name": "비트",
+     "buy": 75,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:melon_slice",
+     "name": "수박 조각",
+     "buy": 38,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:sweet_berries",
+     "name": "달콤한 열매",
+     "buy": 38,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:glow_berries",
+     "name": "발광 열매",
+     "buy": 50,
+     "group": "농작물"
+    },
+    {
+     "id": "minecraft:apple",
+     "name": "사과",
+     "buy": 188,
+     "group": "농작물"
+    }
+   ]
+  },
+  {
+   "id": "weapon",
+   "name": "무기",
+   "items": [
+    {
+     "id": "minecraft:wooden_sword",
+     "name": "나무 검",
+     "buy": 25,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:copper_sword",
+     "name": "구리 검",
+     "buy": 488,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:iron_sword",
+     "name": "철 검",
+     "buy": 1663,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:golden_sword",
+     "name": "황금 검",
+     "buy": 4975,
+     "group": "검"
+    },
+    {
+     "id": "minecraft:wooden_axe",
+     "name": "나무 도끼",
+     "buy": 38,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:copper_axe",
+     "name": "구리 도끼",
+     "buy": 738,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:iron_axe",
+     "name": "철 도끼",
+     "buy": 2500,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:golden_axe",
+     "name": "황금 도끼",
+     "buy": 7463,
+     "group": "도끼"
+    },
+    {
+     "id": "minecraft:wooden_pickaxe",
+     "name": "나무 곡괭이",
+     "buy": 38,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:copper_pickaxe",
+     "name": "구리 곡괭이",
+     "buy": 738,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:iron_pickaxe",
+     "name": "철 곡괭이",
+     "buy": 2500,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:golden_pickaxe",
+     "name": "황금 곡괭이",
+     "buy": 7463,
+     "group": "곡괭이"
+    },
+    {
+     "id": "minecraft:wooden_shovel",
+     "name": "나무 삽",
+     "buy": 13,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:copper_shovel",
+     "name": "구리 삽",
+     "buy": 250,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:iron_shovel",
+     "name": "철 삽",
+     "buy": 838,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:golden_shovel",
+     "name": "황금 삽",
+     "buy": 2488,
+     "group": "삽"
+    },
+    {
+     "id": "minecraft:wooden_hoe",
+     "name": "나무 괭이",
+     "buy": 25,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:copper_hoe",
+     "name": "구리 괭이",
+     "buy": 488,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:iron_hoe",
+     "name": "철 괭이",
+     "buy": 1663,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:golden_hoe",
+     "name": "황금 괭이",
+     "buy": 4975,
+     "group": "괭이"
+    },
+    {
+     "id": "minecraft:wooden_spear",
+     "name": "나무 창",
+     "buy": 13,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:copper_spear",
+     "name": "구리 창",
+     "buy": 250,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:iron_spear",
+     "name": "철 창",
+     "buy": 838,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:golden_spear",
+     "name": "황금 창",
+     "buy": 2488,
+     "group": "창"
+    },
+    {
+     "id": "minecraft:leather_helmet",
+     "name": "가죽 모자",
+     "buy": 1075,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:copper_helmet",
+     "name": "구리 투구",
+     "buy": 1225,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:iron_helmet",
+     "name": "철 투구",
+     "buy": 4175,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:golden_helmet",
+     "name": "황금 투구",
+     "buy": 12438,
+     "group": "투구"
+    },
+    {
+     "id": "minecraft:leather_chestplate",
+     "name": "가죽 튜닉",
+     "buy": 1725,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:copper_chestplate",
+     "name": "구리 흉갑",
+     "buy": 1950,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:iron_chestplate",
+     "name": "철 흉갑",
+     "buy": 6675,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:golden_chestplate",
+     "name": "황금 흉갑",
+     "buy": 19900,
+     "group": "흉갑"
+    },
+    {
+     "id": "minecraft:leather_leggings",
+     "name": "가죽 바지",
+     "buy": 1513,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:copper_leggings",
+     "name": "구리 레깅스",
+     "buy": 1713,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:iron_leggings",
+     "name": "철 레깅스",
+     "buy": 5838,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:golden_leggings",
+     "name": "황금 레깅스",
+     "buy": 17413,
+     "group": "레깅스"
+    },
+    {
+     "id": "minecraft:leather_boots",
+     "name": "가죽 장화",
+     "buy": 863,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:copper_boots",
+     "name": "구리 부츠",
+     "buy": 975,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:iron_boots",
+     "name": "철 부츠",
+     "buy": 3338,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:golden_boots",
+     "name": "황금 부츠",
+     "buy": 9950,
+     "group": "부츠"
+    },
+    {
+     "id": "minecraft:leather_horse_armor",
+     "name": "가죽 말 갑옷",
+     "buy": 1513,
+     "group": "말 갑옷"
+    },
+    {
+     "id": "minecraft:copper_horse_armor",
+     "name": "구리 말 갑옷",
+     "buy": 1713,
+     "group": "말 갑옷"
+    },
+    {
+     "id": "minecraft:iron_horse_armor",
+     "name": "철 말 갑옷",
+     "buy": 5838,
+     "group": "말 갑옷"
+    },
+    {
+     "id": "minecraft:golden_horse_armor",
+     "name": "황금 말 갑옷",
+     "buy": 17413,
+     "group": "말 갑옷"
+    },
+    {
+     "id": "minecraft:shield",
+     "name": "방패",
+     "buy": 925,
+     "group": "기타 장비"
+    },
+    {
+     "id": "minecraft:wolf_armor",
+     "name": "늑대 갑옷",
+     "buy": 750,
+     "group": "기타 장비"
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "name": "음식",
+   "items": [
+    {
+     "id": "minecraft:golden_carrot",
+     "name": "황금 당근",
+     "buy": 2085,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_beef",
+     "name": "스테이크",
+     "buy": 175,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_porkchop",
+     "name": "익힌 돼지고기",
+     "buy": 175,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_chicken",
+     "name": "익힌 닭고기",
+     "buy": 113,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_mutton",
+     "name": "익힌 양고기",
+     "buy": 150,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_rabbit",
+     "name": "익힌 토끼고기",
+     "buy": 175,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_cod",
+     "name": "익힌 대구",
+     "buy": 113,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cooked_salmon",
+     "name": "익힌 연어",
+     "buy": 150,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:bread",
+     "name": "빵",
+     "buy": 300,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cookie",
+     "name": "쿠키",
+     "buy": 38,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:baked_potato",
+     "name": "구운 감자",
+     "buy": 75,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "name": "황금 사과",
+     "buy": 20113,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:pumpkin_pie",
+     "name": "호박 파이",
+     "buy": 325,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:cake",
+     "name": "케이크",
+     "buy": 488,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:carrot",
+     "name": "당근",
+     "buy": 63,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:potato",
+     "name": "감자",
+     "buy": 63,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:beetroot",
+     "name": "비트",
+     "buy": 75,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:melon_slice",
+     "name": "수박 조각",
+     "buy": 38,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:sweet_berries",
+     "name": "달콤한 열매",
+     "buy": 38,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:glow_berries",
+     "name": "발광 열매",
+     "buy": 50,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:apple",
+     "name": "사과",
+     "buy": 188,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:mushroom_stew",
+     "name": "버섯 스튜",
+     "buy": 63,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:rabbit_stew",
+     "name": "토끼 스튜",
+     "buy": 388,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:honey_bottle",
+     "name": "꿀이 든 병",
+     "buy": 125,
+     "group": "음식"
+    },
+    {
+     "id": "minecraft:potion",
+     "name": "물병",
+     "buy": 20,
+     "group": "음식",
+     "special": "water_bottle"
+    },
+    {
+     "id": "minecraft:suspicious_stew",
+     "name": "수상한 스튜 (효과 랜덤)",
+     "buy": 88,
+     "group": "음식",
+     "special": "suspicious_stew"
+    }
+   ]
+  },
+  {
+   "id": "guide",
+   "name": "가이드북",
+   "items": [
+    {
+     "id": "econ:guide_commands",
+     "name": "명령어 북",
+     "buy": 0,
+     "group": "가이드북"
+    },
+    {
+     "id": "econ:guide_shop",
+     "name": "상점 북",
+     "buy": 0,
+     "group": "가이드북"
+    },
+    {
+     "id": "econ:guide_items",
+     "name": "특별 아이템 설명서",
+     "buy": 0,
+     "group": "가이드북"
+    }
+   ]
+  }
+ ]
+}

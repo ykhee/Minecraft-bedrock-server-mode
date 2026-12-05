@@ -1,3 +1,6 @@
 node_modules/
 *.log
 .DS_Store
+.gradle/
+java-edition/mod/build/
+java-edition/mod/run/

@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+    resolutionStrategy {
+        eachPlugin {
+            // 26.x(난독화 없는 버전)용 Loom 플러그인
+            if (requested.id.id == 'net.fabricmc.fabric-loom') useModule("net.fabricmc:fabric-loom:${requested.version}")
+        }
+    }
+}
+rootProject.name = 'economy-server'
