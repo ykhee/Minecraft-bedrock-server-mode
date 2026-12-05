@@ -1,5 +1,6 @@
 // 땅·스폰지역 경계 지키기
-// - 밖에서 흘러 들어오는 물·용암: 경계 칸을 보이지 않는 벽(방벽)으로 막고, 밖의 물·용암이 없어지면 벽을 치워요.
+// - 밖에서 흘러 들어오는 물·용암: 경계 칸으로 흘러 들어오면 0.5초마다 지워요 (플레이어는 자유롭게 지나가요).
+//   예전 버전이 놓은 방벽 블록이 남아 있으면 치워요.
 // - 밖에서 번져 오는 불: 경계 안쪽 2칸 안의 불을 꺼요.
 // 플레이어 가까이 있는 땅만 살펴요 (멀리 있는 곳은 물·불이 움직이지 않아요).
 import { BlockVolume, system, world } from "@minecraft/server";
@@ -16,7 +17,7 @@ const FIRE = ["minecraft:fire", "minecraft:soul_fire"];
 const NEAR = 80;
 /** 플레이어 높이에서 위아래로 이만큼만 살펴요 */
 const HALF_HEIGHT = 40;
-const MAX_BARRIERS = 600;
+/** 예전 버전(방벽으로 막던 때)이 놓은 방벽 위치 */
 let barriers = [];
 function loadBarriers() {
     const v = world.getDynamicProperty(PROP.barriers);
@@ -38,9 +39,6 @@ function saveBarriers() {
 /** 지키는 구역: 모든 땅 + 스폰지역 */
 function guardedAreas() {
     return [[SPAWN_RECT], ...allLands().map((l) => l.rects)];
-}
-function areaOf(x, z) {
-    return guardedAreas().find((rects) => rectsContain(rects, x, z));
 }
 function liquidKind(id) {
     if (WATER.includes(id))
@@ -92,7 +90,6 @@ const SIDES = [
     { dx: -1, dz: 0, vol: (r) => ({ x1: r.x1, z1: r.z1, x2: Math.min(r.x2, r.x1 + 1), z2: r.z2 }) },
     { dx: 1, dz: 0, vol: (r) => ({ x1: Math.max(r.x1, r.x2 - 1), z1: r.z1, x2: r.x2, z2: r.z2 }) },
 ];
-let changedBarriers = false;
 function handleBlock(dim, rects, r, side, loc) {
     const block = dim.getBlock(loc);
     if (!block)
@@ -130,13 +127,7 @@ function handleBlock(dim, rects, r, side, loc) {
     }
     if (!flowingIn(block, outside))
         return;
-    if (barriers.length >= MAX_BARRIERS) {
-        block.setType("minecraft:air");
-        return;
-    }
-    block.setType(BARRIER);
-    barriers.push({ x: loc.x, y: loc.y, z: loc.z, ox, oz });
-    changedBarriers = true;
+    block.setType("minecraft:air");
 }
 function scan() {
     const dim = world.getDimension(OVERWORLD);
@@ -182,58 +173,28 @@ function scan() {
             }
         }
     }
-    if (changedBarriers) {
-        changedBarriers = false;
-        saveBarriers();
-    }
 }
-/** 밖의 물·용암이 없어졌거나 땅이 없어진 곳의 방벽을 치워요 */
-function cleanBarriers() {
+/** 예전 버전이 놓은 방벽 블록을 치워요 (청크가 불러와졌을 때) */
+function cleanOldBarriers() {
     if (barriers.length === 0)
         return;
     const dim = world.getDimension(OVERWORLD);
     const keep = [];
-    let changed = false;
     for (const b of barriers) {
         if (!dim.isChunkLoaded(b)) {
             keep.push(b);
             continue;
         }
-        let block;
         try {
-            block = dim.getBlock(b);
-        }
-        catch {
-            block = undefined;
-        }
-        if (!block || block.typeId !== BARRIER) {
-            changed = true; // 누가 치웠어요
-            continue;
-        }
-        const area = areaOf(b.x, b.z);
-        const stillBorder = !!area && !rectsContain(area, b.ox, b.oz);
-        let outsideLiquid = false;
-        try {
-            const out = dim.getBlock({ x: b.ox, y: b.y, z: b.oz });
-            outsideLiquid = !!out && !!liquidKind(out.typeId);
-        }
-        catch {
-            outsideLiquid = true; // 확인할 수 없으면 그대로 둬요
-        }
-        if (stillBorder && outsideLiquid) {
-            keep.push(b);
-            continue;
-        }
-        try {
-            block.setType("minecraft:air");
+            const block = dim.getBlock(b);
+            if (block && block.typeId === BARRIER)
+                block.setType("minecraft:air");
         }
         catch {
             keep.push(b);
-            continue;
         }
-        changed = true;
     }
-    if (changed) {
+    if (keep.length !== barriers.length) {
         barriers = keep;
         saveBarriers();
     }
@@ -248,5 +209,5 @@ export function setupBorderGuard() {
             console.warn("[econ] 경계 검사 오류: " + e);
         }
     }, 10);
-    system.runInterval(cleanBarriers, 40);
+    system.runInterval(cleanOldBarriers, 40);
 }
