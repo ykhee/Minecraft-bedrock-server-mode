@@ -1,6 +1,7 @@
 // 관리자 가이드북: econ_admin 태그가 있는 사람에게만 저절로 생기고, 태그가 없어지면 사라져요.
-// 다른 사람 손에 들어가면 지우고, 바닥에 떨어지면 바로 없애요. 태그가 없는 사람은 읽을 수 없어요.
-import { EntityComponentTypes, ItemStack, system, world } from "@minecraft/server";
+// 다른 사람 손에 들어가면 지우고, 바닥에 떨어지면 바로 없애고, 이 책이 든 상자·수레 등은 아무도 열 수 없어요.
+// 태그를 붙이는 방법은 책에 넣지 않아요 (GitHub 문서에만 있어요).
+import { BlockComponentTypes, EntityComponentTypes, ItemStack, system, world } from "@minecraft/server";
 import { isEconAdmin } from "./admin.js";
 import { ADMIN_TAG } from "./config.js";
 import { ADMIN_GUIDE_ID, LAND_REFUND_RATE } from "./data/prices.js";
@@ -78,7 +79,7 @@ function sections() {
                 "- 스폰지역과 모든 땅에서 보호를 받지 않아요:",
                 "  블록 부수기·놓기, 상자·문·버튼 등 사용, 양동이,",
                 "  동물·주민·갑옷 거치대 공격, 떨어진 아이템 줍기",
-                "- 이 관리자 가이드북이 저절로 생겨요.",
+                "- 이 관리자 가이드북이 저절로 생겨요. 태그가 없어지면 사라져요.",
                 "",
                 "§l그대로인 것§r",
                 "- PvP 규칙 (스폰지역·남의 땅 PvP는 똑같이 막혀요)",
@@ -86,27 +87,14 @@ function sections() {
             ].join("\n"),
         },
         {
-            title: "태그 붙이기·빼기",
-            body: () => [
-                "태그를 붙이고 빼려면 §c치트가 켜져 있어야§r 해요.",
-                "(치트를 한 번이라도 켠 월드는 업적을 얻을 수 없어요.)",
-                "",
-                `붙이기: /tag 닉네임 add ${ADMIN_TAG}`,
-                `빼기:   /tag 닉네임 remove ${ADMIN_TAG}`,
-                "확인:   /tag 닉네임 list",
-                "",
-                "나 자신에게는 닉네임 대신 @s 를 써요.",
-                "태그는 치트를 꺼도 남아요. 다 쓰면 치트를 끄기 전에 먼저 빼세요.",
-            ].join("\n"),
-        },
-        {
             title: "비밀 지키기",
             body: () => [
                 "관리자 기능은 다른 가이드북이나 상점 어디에도 나오지 않아요.",
                 "",
-                "- 이 책은 태그가 있는 사람에게만 생기고, 태그를 빼면 사라져요.",
+                "- 이 책은 태그가 있는 사람에게만 생겨요.",
                 "- 다른 사람에게 주거나 바닥에 버리면 바로 없어져요.",
-                "  (상자에 넣어 두면 그대로 남으니 넣지 마세요.)",
+                "- 이 책을 상자에 넣으면 그 상자는 §c아무도 열 수 없게§r 돼요 (나도요).",
+                "  상자를 부수면 책은 사라지고 나머지 물건은 떨어져요.",
                 "- 태그가 없는 사람은 이 책을 열 수 없어요.",
                 "- 책을 잃어버려도 태그가 있으면 1초 안에 다시 생겨요.",
             ].join("\n"),
@@ -135,7 +123,68 @@ function syncBooks() {
         }
     }
 }
+function containerHasBook(c) {
+    if (!c)
+        return false;
+    for (let i = 0; i < c.size; i++) {
+        const s = c.getItem(i);
+        if (s && s.typeId === ADMIN_GUIDE_ID)
+            return true;
+    }
+    return false;
+}
+function blockHasBook(b) {
+    try {
+        return !!b && containerHasBook(b.getComponent(BlockComponentTypes.Inventory)?.container);
+    }
+    catch {
+        return false;
+    }
+}
+/** 이 블록(큰 상자면 붙은 옆 칸까지)에 관리자 가이드북이 들어 있는지 */
+function storageHasBook(b) {
+    if (blockHasBook(b))
+        return true;
+    if (!/chest$/.test(b.typeId))
+        return false;
+    for (const n of [b.north(), b.south(), b.east(), b.west()]) {
+        if (n && n.typeId === b.typeId && blockHasBook(n))
+            return true;
+    }
+    return false;
+}
+function entityHasBook(e) {
+    if (e.typeId === "minecraft:player")
+        return false;
+    try {
+        return containerHasBook(e.getComponent(EntityComponentTypes.Inventory)?.container);
+    }
+    catch {
+        return false;
+    }
+}
+function lockedMessage(player) {
+    system.run(() => {
+        if (player.isValid)
+            player.onScreenDisplay.setActionBar("§c열 수 없어요.");
+    });
+}
 export function setupAdminGuide() {
+    // 관리자 가이드북이 든 상자·통·셜커 상자·호퍼 등은 아무도 열 수 없어요.
+    world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
+        if (storageHasBook(ev.block)) {
+            ev.cancel = true;
+            if (ev.isFirstEvent)
+                lockedMessage(ev.player);
+        }
+    });
+    // 상자 달린 수레·보트, 당나귀 등도 마찬가지예요.
+    world.beforeEvents.playerInteractWithEntity.subscribe((ev) => {
+        if (entityHasBook(ev.target)) {
+            ev.cancel = true;
+            lockedMessage(ev.player);
+        }
+    });
     system.runInterval(syncBooks, 20);
     // 바닥에 떨어진 관리자 가이드북은 바로 없애요.
     world.afterEvents.entitySpawn.subscribe((ev) => {

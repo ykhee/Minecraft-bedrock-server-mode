@@ -1,6 +1,6 @@
 {
   "name": "econ-server-addon",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "description": "마인크래프트 베드락 6인 경제 서버 애드온 (행동 팩 + 리소스 팩 + 스크립트)",
   "type": "module",

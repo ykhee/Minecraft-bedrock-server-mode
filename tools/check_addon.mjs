@@ -247,6 +247,11 @@ for (const dir of [path.join(BP, "items"), path.join(BP, "entities")]) {
 if (docs.get(ADMIN_BOOK_FILE)?.["minecraft:item"]?.description?.menu_category?.category !== "none") {
   fail("관리자 가이드북의 menu_category가 none이 아니에요 (크리에이티브 인벤토리에 보여요).");
 }
+// econ_admin이 되는 방법(/tag)은 관리자 가이드북에도 넣지 않아요 (GitHub 문서에만 있어요).
+const ADMIN_GUIDE_JS = path.join(BP, "scripts/adminGuide.js");
+if (fs.existsSync(ADMIN_GUIDE_JS) && /\/tag\b/.test(fs.readFileSync(ADMIN_GUIDE_JS, "utf8"))) {
+  fail(`${rel(ADMIN_GUIDE_JS)}에 태그 붙이는 법(/tag)이 있어요.`);
+}
 ok("관리자 기능이 게임 안 글자에 없는지 확인");
 
 if (errors > 0) {
