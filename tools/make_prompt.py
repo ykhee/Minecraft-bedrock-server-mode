@@ -1,8 +1,9 @@
-"""docs/기능명세서.md 와 docs/가격표.md 를 묶어서 docs/프롬프트.md 를 만든다.
+"""docs/규칙/기능명세서.md 와 docs/규칙/가격표.md 를 묶어서 docs/개발/프롬프트.md 를 만든다.
 
 명세서나 가격표를 고친 뒤에는 이 스크립트를 다시 실행해야 프롬프트에도 반영된다.
     python3 tools/make_prompt.py
 """
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -137,12 +138,15 @@ def demote(md: str) -> str:
 
 
 def main() -> None:
-    spec = (DOCS / "기능명세서.md").read_text(encoding="utf-8")
-    prices = (DOCS / "가격표.md").read_text(encoding="utf-8")
+    spec = (DOCS / "규칙" / "기능명세서.md").read_text(encoding="utf-8")
+    prices = (DOCS / "규칙" / "가격표.md").read_text(encoding="utf-8")
     spec = spec.replace("[가격표](가격표.md)", "부록 B(가격표)").replace("가격표 0장", "부록 B 0장")
+    # 프롬프트 안에서는 다른 문서로 가는 링크가 의미 없으니 글자만 남겨요.
+    link = re.compile(r"\[([^\]]+)\]\((?!https?:)[^)]*\.md[^)]*\)")
+    spec, prices = link.sub(r"\1", spec), link.sub(r"\1", prices)
     text = HEADER + demote(spec).strip() + MIDDLE + demote(prices).strip() + "\n"
-    (DOCS / "프롬프트.md").write_text(text, encoding="utf-8")
-    print(f"docs/프롬프트.md 생성 ({len(text.splitlines())}줄)")
+    (DOCS / "개발" / "프롬프트.md").write_text(text, encoding="utf-8")
+    print(f"docs/개발/프롬프트.md 생성 ({len(text.splitlines())}줄)")
 
 
 if __name__ == "__main__":
