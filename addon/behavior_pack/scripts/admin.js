@@ -1,4 +1,4 @@
-// 관리자 메뉴 (/관리, /admin): 방장(운영자)만 쓸 수 있어요.
+// 관리자 메뉴: 운영자가 웅크린 채로 특별 상점 주인을 누르면 열려요 (shop/npc.ts).
 // 돈 관리 · 거래 기록 · 땅 관리 · 스폰·상점 복구
 import { world } from "@minecraft/server";
 import { PROP } from "./config.js";
@@ -229,7 +229,7 @@ async function repairMenu(admin) {
 export function openAdmin(admin) {
     runExclusive(admin, async () => {
         for (;;) {
-            const sel = await menu(admin, TITLE, "방장(운영자)만 쓸 수 있는 메뉴예요.", [
+            const sel = await menu(admin, TITLE, "운영자만 열 수 있는 메뉴예요.", [
                 "돈 관리",
                 "거래 기록",
                 "땅 관리",
