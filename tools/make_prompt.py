@@ -1,6 +1,6 @@
-"""docs/기능명세서.md 와 docs/가격표.md 를 묶어서 docs/프롬포트.md 를 만든다.
+"""docs/기능명세서.md 와 docs/가격표.md 를 묶어서 docs/프롬프트.md 를 만든다.
 
-명세서나 가격표를 고친 뒤에는 이 스크립트를 다시 실행해야 프롬포트에도 반영된다.
+명세서나 가격표를 고친 뒤에는 이 스크립트를 다시 실행해야 프롬프트에도 반영된다.
     python3 tools/make_prompt.py
 """
 from pathlib import Path
@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 
-HEADER = """# 프롬포트: 마인크래프트 베드락 경제 서버 애드온 만들기
+HEADER = """# 프롬프트: 마인크래프트 베드락 경제 서버 애드온 만들기
 
 > 이 파일 전체를 새 Claude 세션에 그대로 붙여 넣으면 같은 애드온을 만들 수 있도록 작성했어요.
 > 아래 **부록 A(기능 명세서)**와 **부록 B(가격표)**가 애드온의 모든 규칙이에요.
@@ -53,7 +53,7 @@ HEADER = """# 프롬포트: 마인크래프트 베드락 경제 서버 애드온
 ## 4. 기술 기준
 
 - **스크립트 API**: `@minecraft/server`, `@minecraft/server-ui`
-  - 이 프롬포트를 만들 때(2026-12-04) npm에서 확인한 버전:
+  - 이 프롬프트를 만들 때(2026-12-04) npm에서 확인한 버전:
     - `@minecraft/server`: 안정 `2.11.0`, 베타 `2.12.0-beta.1.26.66-stable`
     - `@minecraft/server-ui`: 안정 `2.3.0`, 베타 `2.4.0-beta.1.26.66-stable`
   - **가능하면 안정 버전만** 써. 꼭 필요한 기능이 베타에만 있으면 베타를 쓰고, 설치 안내서에 "월드 설정 → 실험 기능 → 베타 API 켜기"를 적어 줘.
@@ -141,8 +141,8 @@ def main() -> None:
     prices = (DOCS / "가격표.md").read_text(encoding="utf-8")
     spec = spec.replace("[가격표](가격표.md)", "부록 B(가격표)").replace("가격표 0장", "부록 B 0장")
     text = HEADER + demote(spec).strip() + MIDDLE + demote(prices).strip() + "\n"
-    (DOCS / "프롬포트.md").write_text(text, encoding="utf-8")
-    print(f"docs/프롬포트.md 생성 ({len(text.splitlines())}줄)")
+    (DOCS / "프롬프트.md").write_text(text, encoding="utf-8")
+    print(f"docs/프롬프트.md 생성 ({len(text.splitlines())}줄)")
 
 
 if __name__ == "__main__":

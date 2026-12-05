@@ -48,7 +48,7 @@
 | [테스트 체크리스트](docs/테스트체크리스트.md) | 시험하는 사람 | 게임 안에서 하나씩 확인할 목록 (⚠️ = 게임에서만 확인 가능) |
 | [변경 기록](docs/변경기록.md) | 모두 | 버전마다 바뀐 점 |
 | [코드 구조](docs/코드구조.md) | 고치려는 사람 | 폴더·파일 역할, 데이터 저장 방식, 자주 하는 수정 방법 |
-| [프롬포트](docs/프롬포트.md) | AI에게 맡길 때 | 새 Claude 대화에 붙여 넣으면 같은 애드온을 만들게 하는 글 (명세서+가격표로 자동 생성) |
+| [프롬프트](docs/프롬프트.md) | AI에게 맡길 때 | 새 Claude 대화에 붙여 넣으면 같은 애드온을 만들게 하는 글 (명세서+가격표로 자동 생성) |
 
 ---
 
@@ -61,7 +61,7 @@
 │   └── resource_pack/      리소스 팩: NPC 모습, 아이템 그림, 한국어 문구
 ├── src/                    스크립트 원본 (TypeScript) ← 기능을 고칠 때는 여기를 고쳐요
 ├── test/                   자동 테스트 (가격 계산, 땅 모양, 보호 규칙)
-├── tools/                  검사·묶기·아이콘·프롬포트 만들기 도구
+├── tools/                  검사·묶기·아이콘·프롬프트 만들기 도구
 ├── dist/                   완성된 설치 파일 EconomyServer.mcaddon
 ├── docs/                   문서
 ├── package.json            빌드 명령어와 개발 도구 목록
@@ -90,7 +90,7 @@ npm run package
 | `npm test` | 빌드 + 자동 테스트 |
 | `npm run check` | 빌드 + JSON 형식·공식 스키마·아이템 ID 검사 |
 | `npm run package` | 빌드 + 검사 + `dist/EconomyServer.mcaddon` 만들기 |
-| `npm run prompt` | 명세서·가격표로 `docs/프롬포트.md` 다시 만들기 |
+| `npm run prompt` | 명세서·가격표로 `docs/프롬프트.md` 다시 만들기 |
 
 - 스크립트 API: `@minecraft/server` 2.11.0, `@minecraft/server-ui` 2.3.0 (정식 버전만)
 - 고친 뒤에는 `addon/*/manifest.json`의 버전을 올려야 이미 설치한 사람의 게임이 새 팩으로 바꿔요. 자세한 건 [코드 구조 - 새 버전 내기](docs/코드구조.md#새-버전-내기)를 보세요.
