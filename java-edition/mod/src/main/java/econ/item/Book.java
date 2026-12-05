@@ -44,7 +44,7 @@ public final class Book {
         }
         List<Filterable<Component>> pages = new ArrayList<>();
         // 목차
-        MutableComponent toc = Component.literal("§l" + title + "§r\n§8목차 (누르면 이동해요)§r\n");
+        MutableComponent toc = Component.literal("§l" + title + "§r\n목차 (누르면 이동해요)\n");
         int lines = 2;
         for (int i = 0; i < entries.size(); i++) {
             if (lines >= PAGE_LINES) {
@@ -56,7 +56,7 @@ public final class Book {
             String indent = "  ".repeat(e.depth());
             boolean group = e.pages().isEmpty();
             MutableComponent line = Component.literal(indent + (group ? "■ " : "▶ ") + e.title() + "\n");
-            if (!group) line = line.withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_BLUE).withClickEvent(new ClickEvent.ChangePage(startPage[i])));
+            if (!group) line = line.withStyle(Style.EMPTY.withColor(ChatFormatting.BLACK).withClickEvent(new ClickEvent.ChangePage(startPage[i])));
             toc.append(line);
             lines++;
         }
@@ -66,7 +66,7 @@ public final class Book {
             for (int j = 0; j < e.pages().size(); j++) {
                 MutableComponent c = Component.literal(String.join("\n", e.pages().get(j)));
                 if (j == e.pages().size() - 1) {
-                    c.append(Component.literal("\n\n◀ 목차로").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_BLUE).withClickEvent(new ClickEvent.ChangePage(1))));
+                    c.append(Component.literal("\n\n◀ 목차로").withStyle(Style.EMPTY.withColor(ChatFormatting.BLACK).withClickEvent(new ClickEvent.ChangePage(1))));
                 }
                 pages.add(Filterable.passThrough(c));
             }
@@ -86,9 +86,9 @@ public final class Book {
         }
     }
 
-    /** 책 바탕이 흰색이라 흰색·노란색 글자는 읽기 어려워서 바꿔요 */
-    private static String bookColors(String s) {
-        return s.replace("§f", "§0").replace("§e", "§6").replace("§7", "§8").replace("§a", "§2");
+    /** 가이드북 글자는 모두 검정색이에요. 색 코드만 검정(§0)으로 바꾸고 굵게(§l) 같은 서식은 그대로 둬요 */
+    public static String bookColors(String s) {
+        return s.replaceAll("§[0-9a-fA-F]", "§0");
     }
 
     private static List<List<String>> paginate(String body) {

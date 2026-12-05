@@ -7,6 +7,7 @@ import { BUY_CATEGORIES, LAND_PRICE_PER_BLOCK, LAND_REFUND_RATE, RARE_ITEMS, SEL
 import { buyListText, priceListText } from "../shop/shops.js";
 import { won } from "../util/format.js";
 import { menu, runExclusive } from "../util/forms.js";
+import { blackText } from "../util/bookText.js";
 function shopPos(type) {
     const s = SHOPS.find((x) => x.type === type);
     return `(${s.x}, ${s.z})`;
@@ -184,8 +185,8 @@ const BOOKS = {
 /** 목차를 보여주고, 고른 항목을 보여줘요. [뒤로]를 누르면 "back", 창을 닫으면 "closed" */
 export async function showToc(player, title, sections, isChild) {
     for (;;) {
-        const last = isChild ? "뒤로" : "§7닫기";
-        const sel = await menu(player, title, "목차", [...sections.map((s) => s.title), last]);
+        const last = isChild ? "뒤로" : "닫기";
+        const sel = await menu(player, title, blackText("목차"), [...sections.map((s) => blackText(s.title)), blackText(last)]);
         if (sel === undefined)
             return "closed";
         if (sel >= sections.length)
@@ -197,7 +198,7 @@ export async function showToc(player, title, sections, isChild) {
                 return "closed";
             continue;
         }
-        const back = await menu(player, `${title} - ${sec.title}`, sec.body ? sec.body() : "", ["뒤로"]);
+        const back = await menu(player, `${title} - ${sec.title}`, sec.body ? blackText(sec.body()) : "", [blackText("뒤로")]);
         if (back === undefined)
             return "closed";
     }

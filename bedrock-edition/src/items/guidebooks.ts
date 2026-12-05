@@ -14,6 +14,7 @@ import {
 import { buyListText, priceListText } from "../shop/shops.js";
 import { won } from "../util/format.js";
 import { menu, runExclusive } from "../util/forms.js";
+import { blackText } from "../util/bookText.js";
 
 export interface Section {
   title: string;
@@ -219,8 +220,8 @@ const BOOKS: Record<string, { title: string; sections: () => Section[] }> = {
 /** 목차를 보여주고, 고른 항목을 보여줘요. [뒤로]를 누르면 "back", 창을 닫으면 "closed" */
 export async function showToc(player: Player, title: string, sections: Section[], isChild: boolean): Promise<"back" | "closed"> {
   for (;;) {
-    const last = isChild ? "뒤로" : "§7닫기";
-    const sel = await menu(player, title, "목차", [...sections.map((s) => s.title), last]);
+    const last = isChild ? "뒤로" : "닫기";
+    const sel = await menu(player, title, blackText("목차"), [...sections.map((s) => blackText(s.title)), blackText(last)]);
     if (sel === undefined) return "closed";
     if (sel >= sections.length) return isChild ? "back" : "closed";
     const sec = sections[sel];
@@ -229,7 +230,7 @@ export async function showToc(player: Player, title: string, sections: Section[]
       if (r === "closed") return "closed";
       continue;
     }
-    const back = await menu(player, `${title} - ${sec.title}`, sec.body ? sec.body() : "", ["뒤로"]);
+    const back = await menu(player, `${title} - ${sec.title}`, sec.body ? blackText(sec.body()) : "", [blackText("뒤로")]);
     if (back === undefined) return "closed";
   }
 }

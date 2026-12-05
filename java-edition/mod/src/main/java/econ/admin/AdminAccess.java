@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerPlayer;
@@ -120,6 +121,12 @@ public final class AdminAccess {
         PlayerTeam now = board.getPlayersTeam(who);
         if (admin && now != team) board.addPlayerToTeam(who, team);
         else if (!admin && now == team) board.removePlayerFromTeam(who, team);
+    }
+
+    /** 치트(명령어 허용)가 꺼져 있어도 /tag를 쓸 수 있는 사람: 관리자 목록(ADMIN_NAMES)에 있는 플레이어 */
+    public static boolean canUseTag(CommandSourceStack source) {
+        ServerPlayer p = source.getPlayer();
+        return p != null && AdminRules.nameIn(Config.ADMIN_NAMES, Money.name(p));
     }
 
     /** 크리에이티브 모드를 막았을 때 알려 줘요 */

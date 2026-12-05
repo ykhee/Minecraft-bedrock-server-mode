@@ -1,7 +1,10 @@
 // 명령어: /집 (/home), /송금 (/send), /순위 (/rank)
 // /관리 (/admin): 명령어 목록에는 모두에게 보이지만, econ_admin 태그가 없으면 아무 일도 일어나지 않아요.
+// /econ:tag: 치트(명령어 허용)가 꺼져 있어도 관리자 목록(ADMIN_NAMES)에 있는 사람은 태그를 붙이고 뺄 수 있어요.
 // 한글 이름이 등록되지 않으면 영어 이름만 쓰게 돼요. 영어 이름은 항상 등록해요.
 import { CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, system, } from "@minecraft/server";
+import { ADMIN_NAMES } from "./config.js";
+import { nameIn } from "./util/adminRules.js";
 import { addMoney, getMoney, trySpend } from "./money.js";
 import { addLog } from "./log.js";
 import { won } from "./util/format.js";
@@ -106,12 +109,71 @@ export function registerCommands(reg, handlers) {
     };
     tryRegister(reg, { ...adminBase, name: `${NAMESPACE}:관리` }, adminCb);
     tryRegister(reg, { ...adminBase, name: `${NAMESPACE}:admin` }, adminCb);
+    // /econ:tag <대상> <add|remove|list> [태그] -----------------------
+    // 원래 게임의 /tag는 치트가 켜져 있어야 해요. 이 명령어는 치트 없이도 되지만, 관리자 목록에 있는 사람만 쓸 수 있어요.
+    try {
+        reg.registerEnum(`${NAMESPACE}:tagaction`, ["add", "remove", "list"]);
+        tryRegister(reg, {
+            name: `${NAMESPACE}:tag`,
+            description: "태그 붙이기·빼기·보기 (치트 없이)",
+            permissionLevel: CommandPermissionLevel.Any,
+            cheatsRequired: false,
+            mandatoryParameters: [
+                { name: "targets", type: CustomCommandParamType.EntitySelector },
+                { name: `${NAMESPACE}:tagaction`, type: CustomCommandParamType.Enum },
+            ],
+            optionalParameters: [{ name: "name", type: CustomCommandParamType.String }],
+        }, tagCb);
+    }
+    catch (e) {
+        console.warn(`[econ] 명령어 ${NAMESPACE}:tag 등록 실패: ${e}`);
+    }
     if (commandNames.koreanHome)
         commandNames.home = "/집";
     if (commandNames.koreanRank)
         commandNames.rank = "/순위";
     if (commandNames.koreanSend)
         commandNames.send = "/송금";
+}
+function tagCb(origin, targets, action, name) {
+    const player = playerOf(origin);
+    if (!player || !nameIn(ADMIN_NAMES, player.name)) {
+        return { status: CustomCommandStatus.Failure, message: "이 명령어를 쓸 수 없어요." };
+    }
+    const list = (Array.isArray(targets) ? targets : targets ? [targets] : []);
+    if (list.length === 0)
+        return { status: CustomCommandStatus.Failure, message: "대상을 찾지 못했어요." };
+    const tag = typeof name === "string" ? name.trim() : "";
+    if (action !== "list" && !tag)
+        return { status: CustomCommandStatus.Failure, message: "태그 이름을 써 주세요. 예: /econ:tag @s add 태그이름" };
+    // 명령어 콜백 안에서는 월드를 바꿀 수 없어서 다음 틱에 처리해요.
+    system.run(() => runTag(player, list, String(action), tag));
+    return { status: CustomCommandStatus.Success };
+}
+function entityName(e) {
+    return e.typeId === "minecraft:player" ? e.name : e.nameTag || e.typeId.replace("minecraft:", "");
+}
+function runTag(player, list, action, tag) {
+    if (!player.isValid)
+        return;
+    const lines = [];
+    for (const e of list) {
+        if (!e.isValid)
+            continue;
+        const who = entityName(e);
+        if (action === "list") {
+            const tags = e.getTags();
+            lines.push(tags.length ? `${who}의 태그 ${tags.length}개: ${tags.join(", ")}` : `${who}에게는 태그가 없어요.`);
+        }
+        else if (action === "add") {
+            lines.push(e.addTag(tag) ? `${who}에게 태그 '${tag}'를 붙였어요.` : `${who}에게는 이미 태그 '${tag}'가 있어요.`);
+        }
+        else if (action === "remove") {
+            lines.push(e.removeTag(tag) ? `${who}의 태그 '${tag}'를 뺐어요.` : `${who}에게는 태그 '${tag}'가 없어요.`);
+        }
+    }
+    if (lines.length > 0)
+        player.sendMessage(lines.join("\n"));
 }
 function sendBase() {
     return {

@@ -15,6 +15,7 @@
     "ProjectileMixin",
     "ServerExplosionMixin",
     "ServerPlayerMixin",
+    "TagCommandMixin",
     "VehicleEntityMixin"
   ],
   "injectors": {

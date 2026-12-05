@@ -90,4 +90,9 @@ class MiscTest {
         assertEquals("-3,000", Format.comma(-3000));
         assertEquals("엔드", Format.dimName("minecraft:the_end"));
     }
+
+    @Test @DisplayName("가이드북 글자는 모두 검정 (굵게는 그대로)")
+    void bookBlack() {
+        org.junit.jupiter.api.Assertions.assertEquals("§l제목§r §0빨강 §0회색 §0금색", econ.item.Book.bookColors("§l제목§r §4빨강 §8회색 §6금색"));
+    }
 }
