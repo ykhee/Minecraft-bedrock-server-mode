@@ -191,3 +191,24 @@ export function nearestOutside(rects: Rect[], x: number, z: number): { x: number
   }
   return best;
 }
+
+/**
+ * 여러 직사각형으로 된 땅의 '바깥 경계' 점들 (cx, cz) 근처만.
+ * 합친 땅의 안쪽 이음매는 빼요. 점은 블록 모서리 좌표예요.
+ */
+export function landOutlineNear(rects: Rect[], cx: number, cz: number, radius: number): { x: number; z: number }[] {
+  const seen = new Set<string>();
+  const out: { x: number; z: number }[] = [];
+  for (const r of rects) {
+    for (const p of outlinePointsNear(r, cx, cz, radius)) {
+      const key = p.x + "," + p.z;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      // 점을 둘러싼 4칸 중 일부만 땅이면 바깥 경계예요.
+      let inside = 0;
+      for (const [dx, dz] of [[-1, -1], [0, -1], [-1, 0], [0, 0]]) if (rectsContain(rects, p.x + dx, p.z + dz)) inside++;
+      if (inside > 0 && inside < 4) out.push(p);
+    }
+  }
+  return out;
+}

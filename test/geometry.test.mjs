@@ -63,3 +63,22 @@ test("가장 가까운 땅 밖 칸", () => {
   const out = g.nearestOutside(merged, 9, 5);
   assert.ok(!g.rectsContain(merged, out.x, out.z));
 });
+
+test("경계 보기: 한 직사각형의 바깥 경계 점", () => {
+  const pts = g.landOutlineNear([R(0, 0, 1, 1)], 0, 0, 100);
+  // 2×2 땅의 모서리 좌표 둘레: 3×3 점 중 가운데 (1,1)만 빠져요
+  assert.equal(pts.length, 8);
+  assert.ok(!pts.some((p) => p.x === 1 && p.z === 1));
+});
+
+test("경계 보기: 합친 땅의 안쪽 이음매는 그리지 않아요", () => {
+  const rects = [R(0, 0, 1, 1), R(2, 0, 3, 1)]; // 붙은 두 땅 = 4×2
+  const pts = g.landOutlineNear(rects, 0, 0, 100);
+  assert.ok(!pts.some((p) => p.x === 2 && p.z === 1)); // 이음매 가운데
+  assert.ok(pts.some((p) => p.x === 2 && p.z === 0)); // 바깥 변 위의 점
+  assert.equal(pts.length, 12); // 4×2 둘레 점 개수
+});
+
+test("경계 보기: 멀리 있는 경계는 그리지 않아요", () => {
+  assert.equal(g.landOutlineNear([R(1000, 1000, 1010, 1010)], 0, 0, 32).length, 0);
+});

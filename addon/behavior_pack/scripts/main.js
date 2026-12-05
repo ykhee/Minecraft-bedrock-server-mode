@@ -11,11 +11,12 @@ import { setupProtection } from "./land/protect.js";
 import { loadLands, refreshOwnerName } from "./land/store.js";
 import { setupLandTicket } from "./land/ticket.js";
 import { rememberName, startMoneyHud } from "./money.js";
+import { openRanking } from "./ranking.js";
 import { setupShopNpcs } from "./shop/npc.js";
 import { ensureSpawnBuilt, isSpawnBuilt, setupSpawnArea, spawnFloorY } from "./spawn/spawn.js";
 // 명령어는 월드가 열리기 전에 등록해야 해요.
 system.beforeEvents.startup.subscribe((ev) => {
-    registerCommands(ev.customCommandRegistry, { openHome });
+    registerCommands(ev.customCommandRegistry, { openHome, openRanking });
 });
 function onPlayerReady(player) {
     if (!player.isValid)

@@ -1,4 +1,4 @@
-// 명령어: /집 (/home), /송금 (/send)
+// 명령어: /집 (/home), /송금 (/send), /순위 (/rank)
 // 한글 이름이 등록되지 않으면 영어 이름만 쓰게 돼요. 영어 이름은 항상 등록해요.
 import { CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, system, } from "@minecraft/server";
 import { addMoney, getMoney, trySpend } from "./money.js";
@@ -8,8 +8,10 @@ const NAMESPACE = "econ";
 export const commandNames = {
     home: "/home",
     send: "/send",
+    rank: "/rank",
     koreanHome: false,
     koreanSend: false,
+    koreanRank: false,
 };
 function tryRegister(reg, cmd, cb) {
     try {
@@ -72,8 +74,25 @@ export function registerCommands(reg, handlers) {
             ],
         }, sendCb) || tryRegister(reg, ko, sendCb);
     tryRegister(reg, { ...sendBase(), name: `${NAMESPACE}:send` }, sendCb);
+    // /순위 -------------------------------------------------------
+    const rankCb = (origin) => {
+        const player = playerOf(origin);
+        if (!player)
+            return { status: CustomCommandStatus.Failure, message: "플레이어만 쓸 수 있어요." };
+        system.run(() => handlers.openRanking(player));
+        return { status: CustomCommandStatus.Success };
+    };
+    const rankBase = {
+        description: "돈 순위 보기",
+        permissionLevel: CommandPermissionLevel.Any,
+        cheatsRequired: false,
+    };
+    commandNames.koreanRank = tryRegister(reg, { ...rankBase, name: `${NAMESPACE}:순위` }, rankCb);
+    tryRegister(reg, { ...rankBase, name: `${NAMESPACE}:rank` }, rankCb);
     if (commandNames.koreanHome)
         commandNames.home = "/집";
+    if (commandNames.koreanRank)
+        commandNames.rank = "/순위";
     if (commandNames.koreanSend)
         commandNames.send = "/송금";
 }

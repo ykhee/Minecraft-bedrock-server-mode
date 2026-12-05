@@ -1,11 +1,11 @@
 // /집: 내 땅 목록과 관리 메뉴 (오버월드에서만)
-// 순간이동 · 허락 · 허락 취소 · 이름 바꾸기 · 땅 합치기 · 땅 포기
+// 순간이동 · 경계 보기 · 허락 · 허락 취소 · 이름 바꾸기 · 땅 합치기 · 땅 포기
 import { Entity, Player, Vector3, system, world } from "@minecraft/server";
 import { LAND_REFUND_RATE } from "../data/prices.js";
 import { addMoney } from "../money.js";
 import { comma, roundWon, won, xyz } from "../util/format.js";
 import { askText, confirm, menu, notice, runExclusive } from "../util/forms.js";
-import { landsTouch, rectsContain } from "./geometry.js";
+import { boundingRect, landOutlineNear, landsTouch, rectsContain } from "./geometry.js";
 import { Land, allLands, getLand, landArea, landsOf, mergeLands, removeLand, saveLand } from "./store.js";
 import { cleanLandName } from "./ticket.js";
 
@@ -305,12 +305,56 @@ async function abandon(player: Player, land: Land): Promise<boolean> {
   return true;
 }
 
+// ─────────────────────────────────────────────────────────────
+// 경계 보기: 그 사람에게만 땅 경계를 불꽃 입자로 30초 동안 보여줘요
+// ─────────────────────────────────────────────────────────────
+
+const BORDER_SECONDS = 30;
+/** 플레이어 주변 이만큼(블록) 안의 경계만 그려요 */
+const BORDER_RADIUS = 32;
+const borderViews = new Map<string, { landId: number; until: number }>();
+
+function showBorder(player: Player, land: Land): void {
+  borderViews.set(player.id, { landId: land.id, until: system.currentTick + BORDER_SECONDS * 20 });
+  const b = boundingRect(land.rects);
+  const loc = player.location;
+  const far =
+    loc.x < b.x1 - BORDER_RADIUS || loc.x > b.x2 + 1 + BORDER_RADIUS || loc.z < b.z1 - BORDER_RADIUS || loc.z > b.z2 + 1 + BORDER_RADIUS;
+  player.sendMessage(
+    `§e'${land.name}' 경계를 ${BORDER_SECONDS}초 동안 불꽃으로 보여줘요. §7(나에게만 보여요)` +
+      (far ? `\n§7지금은 멀리 있어요. 땅 가운데 ${centerText(land)} 근처로 가면 보여요.` : ""),
+  );
+}
+
+function drawBorders(): void {
+  const now = system.currentTick;
+  for (const [id, view] of borderViews) {
+    const player = world.getEntity(id) as Player | undefined;
+    const land = getLand(view.landId);
+    if (!player || !player.isValid || !land || now > view.until) {
+      borderViews.delete(id);
+      continue;
+    }
+    if (player.dimension.id !== OVERWORLD) continue;
+    const loc = player.location;
+    const y = Math.floor(loc.y) + 1.2;
+    for (const p of landOutlineNear(land.rects, loc.x, loc.z, BORDER_RADIUS)) {
+      try {
+        player.spawnParticle("minecraft:basic_flame_particle", { x: p.x, y, z: p.z });
+      } catch {
+        // 불러오지 않은 곳
+      }
+    }
+  }
+}
+
 async function landMenu(player: Player, id: number): Promise<"back" | "closed"> {
   for (;;) {
     const land = mine(player, id);
     if (!land) return "back";
     const sel = await menu(player, land.name, infoText(land), [
       "순간이동",
+      "경계 보기",
       "허락",
       "허락 취소",
       "이름 바꾸기",
@@ -324,18 +368,21 @@ async function landMenu(player: Player, id: number): Promise<"back" | "closed"> 
         if (await teleportHome(player, land)) return "closed";
         break;
       case 1:
+        showBorder(player, land);
+        return "closed";
+      case 2:
         await allow(player, land);
         break;
-      case 2:
+      case 3:
         await revoke(player, land);
         break;
-      case 3:
+      case 4:
         await rename(player, land);
         break;
-      case 4:
+      case 5:
         await merge(player, land);
         break;
-      case 5:
+      case 6:
         if (await abandon(player, land)) return "back";
         break;
       default:
@@ -374,4 +421,6 @@ export function openHome(player: Player): void {
 
 export function setupHomes(): void {
   system.runInterval(refreshHomes, 100);
+  system.runInterval(drawBorders, 10);
+  world.afterEvents.playerLeave.subscribe((ev) => borderViews.delete(ev.playerId));
 }

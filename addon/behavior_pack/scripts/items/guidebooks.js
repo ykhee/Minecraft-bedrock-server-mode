@@ -17,6 +17,7 @@ function cmdLine(name, ns) {
 function commandBook() {
     const home = commandNames.koreanHome ? "/집" : "/home";
     const send = commandNames.koreanSend ? "/송금" : "/send";
+    const rank = commandNames.koreanRank ? "/순위" : "/rank";
     return [
         {
             title: home,
@@ -27,6 +28,7 @@ function commandBook() {
                 "내 땅 목록이 열리고, 땅을 고르면 아래 메뉴가 나와요.",
                 "",
                 "- 순간이동: 그 땅 안에 이름이 '집'인 갑옷 거치대로 이동해요.",
+                "- 경계 보기: 땅 경계를 30초 동안 불꽃으로 보여줘요. (나에게만 보여요)",
                 "- 허락: 닉네임을 입력하면 그 사람도 이 땅에서 상호작용할 수 있어요.",
                 "- 허락 취소: 허락한 사람을 골라서 취소해요.",
                 "- 이름 바꾸기",
@@ -48,6 +50,15 @@ function commandBook() {
                 "- 1 이상의 정수만 보낼 수 있어요.",
                 "- 내 잔액보다 많이 보낼 수 없어요.",
                 "- 닉네임에 띄어쓰기가 있으면 \"따옴표\"로 감싸요.",
+            ].join("\n"),
+        },
+        {
+            title: rank,
+            body: () => [
+                `§l명령어: ${cmdLine(rank, commandNames.koreanRank ? "순위" : "rank")}`,
+                "",
+                "한 번이라도 접속한 모든 사람의 돈 순위를 보여줘요.",
+                "돈이 같으면 같은 등수예요.",
             ].join("\n"),
         },
     ];
