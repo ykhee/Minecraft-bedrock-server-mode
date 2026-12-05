@@ -455,7 +455,25 @@ function guardTntCarts(): void {
   for (const id of [...cartSafe.keys()]) if (!seen.has(id)) cartSafe.delete(id);
 }
 
+// ── 떨어진 아이템 ──────────────────────────────────────────────
+
+/** 남의 땅에 떨어진 아이템은 주인과 허락받은 사람만 주울 수 있어요 (스폰지역은 누구나) */
+function setupItemPickup(): void {
+  world.beforeEvents.entityItemPickup.subscribe(
+    (ev) => {
+      const p = ev.entity as Player;
+      const zone = zoneOfEntity(ev.item);
+      if (zone.kind !== "land" || mayUse(p, zone)) return;
+      ev.cancel = true;
+      const owner = getLand(zone.land.id)?.ownerName ?? "다른 사람";
+      warn(p, `§c${owner}님의 땅에 떨어진 물건은 주울 수 없어요.`);
+    },
+    { entityFilter: { type: "minecraft:player" } },
+  );
+}
+
 export function setupProtection(): void {
+  setupItemPickup();
   setupBlockProtection();
   setupEntityProtection();
   setupExplosionRules();
