@@ -18,6 +18,7 @@ public final class Guidebooks {
             case "econ:guide_commands" -> Book.make("명령어 북", commandBook());
             case "econ:guide_shop" -> Book.make("상점 북", shopBook());
             case "econ:guide_items" -> Book.make("특별 아이템 설명서", itemBook());
+            case Prices.ADMIN_GUIDE_ID -> econ.admin.AdminGuide.content();
             default -> Book.make(econId, List.of());
         };
     }

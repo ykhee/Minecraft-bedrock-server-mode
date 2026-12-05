@@ -89,6 +89,7 @@ public final class Prices {
 
     public static String guideName(String id) {
         for (Named g : GUIDEBOOKS) if (g.id.equals(id)) return g.name;
+        if (id.equals(ADMIN_GUIDE_ID)) return "관리자 가이드북";
         return id;
     }
 

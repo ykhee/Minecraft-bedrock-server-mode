@@ -27,10 +27,26 @@ public final class Tasks {
         later.add(new Job(r, 0, new long[] {tick + Math.max(1, delay)}));
     }
 
+    /** 한 틱에 한 단계씩 차례로 하고, 다 끝나면 done */
+    public static void steps(List<Runnable> steps, Runnable done) {
+        stepFrom(new ArrayList<>(steps), 0, done);
+    }
+
+    private static void stepFrom(List<Runnable> steps, int i, Runnable done) {
+        if (i >= steps.size()) {
+            if (done != null) safe(done);
+            return;
+        }
+        later(1, () -> {
+            safe(steps.get(i));
+            stepFrom(steps, i + 1, done);
+        });
+    }
+
     /** 서버 틱 끝에 불러요 */
     static void onTick() {
         tick++;
-        for (Job j : repeating) {
+        for (Job j : List.copyOf(repeating)) {
             if (tick >= j.next()[0]) {
                 j.next()[0] = tick + j.interval();
                 safe(j.run());
