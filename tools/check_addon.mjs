@@ -161,6 +161,7 @@ const econItems = [
   prices.SPECIAL_ITEMS.landTicket.id,
   prices.SAVED_RETURN_TICKET_ID,
   ...prices.GUIDEBOOKS.map((g) => g.id),
+  prices.ADMIN_GUIDE_ID,
 ];
 for (const id of econItems) if (!itemDefs.has(id)) fail(`아이템 파일이 없어요: ${id}`);
 const itemTex = docs.get(path.join(RP, "textures/item_texture.json"))?.texture_data ?? {};
@@ -223,8 +224,9 @@ for (const dep of bpMan.dependencies.filter((d) => d.module_name)) {
 }
 ok("매니페스트 확인");
 
-// 관리자 기능(/관리, econ_admin)은 게임 안 어디에도 보이면 안 돼요: 가이드북이 만드는 글, 아이템·NPC
-// 이름·설명, 언어 파일을 모두 뒤져서 혹시라도 들어갔는지 확인해요.
+// 관리자 기능은 econ_admin 태그가 있는 사람만 알 수 있어야 해요: 모두가 보는 가이드북 글, 아이템·NPC
+// 이름·설명, 언어 파일을 모두 뒤져서 혹시라도 들어갔는지 확인해요. (관리자 가이드북 아이템은 빼요)
+const ADMIN_BOOK_FILE = path.join(BP, "items/guide_admin.json");
 const FORBIDDEN = [/econ_admin/, /관리자/, /GameDirectors/];
 function scanText(file, text) {
   for (const re of FORBIDDEN) {
@@ -239,7 +241,11 @@ for (const lang of docs.get(path.join(RP, "texts/languages.json")) ?? []) {
 }
 for (const dir of [path.join(BP, "items"), path.join(BP, "entities")]) {
   if (!fs.existsSync(dir)) continue;
-  for (const f of walk(dir)) if (f.endsWith(".json")) scanText(f, fs.readFileSync(f, "utf8"));
+  for (const f of walk(dir)) if (f.endsWith(".json") && f !== ADMIN_BOOK_FILE) scanText(f, fs.readFileSync(f, "utf8"));
+}
+// 관리자 가이드북은 크리에이티브 인벤토리에 보이면 안 돼요.
+if (docs.get(ADMIN_BOOK_FILE)?.["minecraft:item"]?.description?.menu_category?.category !== "none") {
+  fail("관리자 가이드북의 menu_category가 none이 아니에요 (크리에이티브 인벤토리에 보여요).");
 }
 ok("관리자 기능이 게임 안 글자에 없는지 확인");
 

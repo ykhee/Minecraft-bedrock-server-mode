@@ -182,7 +182,7 @@ const BOOKS = {
     "econ:guide_items": { title: "특별 아이템 설명서", sections: itemBook },
 };
 /** 목차를 보여주고, 고른 항목을 보여줘요. [뒤로]를 누르면 "back", 창을 닫으면 "closed" */
-async function showToc(player, title, sections, isChild) {
+export async function showToc(player, title, sections, isChild) {
     for (;;) {
         const last = isChild ? "뒤로" : "§7닫기";
         const sel = await menu(player, title, "목차", [...sections.map((s) => s.title), last]);

@@ -1,7 +1,7 @@
-// 관리자 메뉴: 운영자가 웅크린 채로 특별 상점 주인을 누르면 열려요 (shop/npc.ts).
+// 관리자 메뉴 (/관리, /admin): econ_admin 태그가 있는 사람만 열 수 있어요. 태그가 없으면 아무 일도 일어나지 않아요.
 // 돈 관리 · 거래 기록 · 땅 관리 · 스폰·상점 복구
 import { Player, world } from "@minecraft/server";
-import { PROP } from "./config.js";
+import { ADMIN_TAG, PROP } from "./config.js";
 import { LAND_REFUND_RATE } from "./data/prices.js";
 import { boundingRect } from "./land/geometry.js";
 import { centerText, infoText, showBorder } from "./land/home.js";
@@ -242,10 +242,20 @@ async function repairMenu(admin: Player): Promise<void> {
 
 // ── 메인 메뉴 ───────────────────────────────────────────────────
 
+export function isEconAdmin(player: Player): boolean {
+  try {
+    return player.hasTag(ADMIN_TAG);
+  } catch {
+    return false;
+  }
+}
+
 export function openAdmin(admin: Player): void {
+  if (!admin.isValid || !isEconAdmin(admin)) return;
   runExclusive(admin, async () => {
     for (;;) {
-      const sel = await menu(admin, TITLE, "운영자만 열 수 있는 메뉴예요.", [
+      if (!admin.isValid || !isEconAdmin(admin)) return;
+      const sel = await menu(admin, TITLE, "econ_admin 태그가 있는 사람만 열 수 있는 메뉴예요.", [
         "돈 관리",
         "거래 기록",
         "땅 관리",

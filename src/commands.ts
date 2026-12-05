@@ -1,5 +1,5 @@
 // 명령어: /집 (/home), /송금 (/send), /순위 (/rank)
-// 관리자 메뉴는 명령어 목록에 보이지 않도록 명령어로 만들지 않았어요 (shop/npc.ts 참고).
+// /관리 (/admin): 명령어 목록에는 모두에게 보이지만, econ_admin 태그가 없으면 아무 일도 일어나지 않아요.
 // 한글 이름이 등록되지 않으면 영어 이름만 쓰게 돼요. 영어 이름은 항상 등록해요.
 import {
   CommandPermissionLevel,
@@ -31,6 +31,7 @@ export const commandNames = {
 export interface CommandHandlers {
   openHome(player: Player): void;
   openRanking(player: Player): void;
+  openAdmin(player: Player): void;
 }
 
 function tryRegister(
@@ -113,6 +114,21 @@ export function registerCommands(reg: CustomCommandRegistry, handlers: CommandHa
   };
   commandNames.koreanRank = tryRegister(reg, { ...rankBase, name: `${NAMESPACE}:순위` }, rankCb);
   tryRegister(reg, { ...rankBase, name: `${NAMESPACE}:rank` }, rankCb);
+
+  // /관리 -------------------------------------------------------
+  // 누구나 실행할 수 있게 등록하고, 태그는 메뉴를 열 때 확인해요. 태그가 없으면 조용히 끝나요.
+  const adminCb = (origin: CustomCommandOrigin): CustomCommandResult => {
+    const player = playerOf(origin);
+    if (player) system.run(() => handlers.openAdmin(player));
+    return { status: CustomCommandStatus.Success };
+  };
+  const adminBase = {
+    description: "관리 메뉴",
+    permissionLevel: CommandPermissionLevel.Any,
+    cheatsRequired: false,
+  };
+  tryRegister(reg, { ...adminBase, name: `${NAMESPACE}:관리` }, adminCb);
+  tryRegister(reg, { ...adminBase, name: `${NAMESPACE}:admin` }, adminCb);
 
   if (commandNames.koreanHome) commandNames.home = "/집";
   if (commandNames.koreanRank) commandNames.rank = "/순위";

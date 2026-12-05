@@ -15,7 +15,7 @@ import { buyListText, priceListText } from "../shop/shops.js";
 import { won } from "../util/format.js";
 import { menu, runExclusive } from "../util/forms.js";
 
-interface Section {
+export interface Section {
   title: string;
   /** 본문, 또는 하위 목차 */
   body?: () => string;
@@ -217,7 +217,7 @@ const BOOKS: Record<string, { title: string; sections: () => Section[] }> = {
 };
 
 /** 목차를 보여주고, 고른 항목을 보여줘요. [뒤로]를 누르면 "back", 창을 닫으면 "closed" */
-async function showToc(player: Player, title: string, sections: Section[], isChild: boolean): Promise<"back" | "closed"> {
+export async function showToc(player: Player, title: string, sections: Section[], isChild: boolean): Promise<"back" | "closed"> {
   for (;;) {
     const last = isChild ? "뒤로" : "§7닫기";
     const sel = await menu(player, title, "목차", [...sections.map((s) => s.title), last]);

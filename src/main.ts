@@ -1,5 +1,7 @@
 // 경제 서버 애드온 시작점
 import { Player, system, world } from "@minecraft/server";
+import { openAdmin } from "./admin.js";
+import { setupAdminGuide } from "./adminGuide.js";
 import { registerCommands } from "./commands.js";
 import { PROP } from "./config.js";
 import { setupDeathHandling } from "./items/death.js";
@@ -17,7 +19,7 @@ import { ensureSpawnBuilt, isSpawnBuilt, setupSpawnArea, spawnFloorY } from "./s
 
 // 명령어는 월드가 열리기 전에 등록해야 해요.
 system.beforeEvents.startup.subscribe((ev) => {
-  registerCommands(ev.customCommandRegistry, { openHome, openRanking });
+  registerCommands(ev.customCommandRegistry, { openHome, openRanking, openAdmin });
 });
 
 function onPlayerReady(player: Player): void {
@@ -54,6 +56,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   setupReturnTickets();
   setupDeathHandling();
   setupGuidebooks();
+  setupAdminGuide();
   setupLandTicket();
   setupHomes();
   setupProtection();

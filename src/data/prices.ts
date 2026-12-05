@@ -64,6 +64,9 @@ export const GUIDEBOOKS = [
   { id: "econ:guide_items", name: "특별 아이템 설명서" },
 ] as const;
 
+/** 관리자 가이드북: 상점에 없고, econ_admin 태그가 있는 사람에게만 저절로 생겨요 */
+export const ADMIN_GUIDE_ID = "econ:guide_admin";
+
 /** 사지도 팔지도 못하는 희귀 아이템 */
 export const RARE_ITEMS = [
   { id: "minecraft:elytra", name: "겉날개" },

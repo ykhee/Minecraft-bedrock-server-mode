@@ -1,5 +1,5 @@
 // 보호 규칙에서 쓰는 블록·아이템 목록 (마인크래프트 API를 쓰지 않아요)
-import { GUIDEBOOKS, SAVED_RETURN_TICKET_ID, SPECIAL_ITEMS } from "../data/prices.js";
+import { ADMIN_GUIDE_ID, GUIDEBOOKS, SAVED_RETURN_TICKET_ID, SPECIAL_ITEMS } from "../data/prices.js";
 
 /** 손에 든 물건과 상관없이 누르면 무언가 일어나는 블록 (열기, 켜기, 눕기 등). ID에 이 글자가 들어 있으면 해당해요. */
 export const INTERACTIVE_BLOCK =
@@ -11,6 +11,7 @@ export const SAFE_ITEM_IDS: ReadonlySet<string> = new Set<string>([
   SAVED_RETURN_TICKET_ID,
   SPECIAL_ITEMS.inventoryTicket.id,
   ...GUIDEBOOKS.map((g) => g.id),
+  ADMIN_GUIDE_ID,
   "minecraft:potion",
   "minecraft:milk_bucket",
   "minecraft:honey_bottle",

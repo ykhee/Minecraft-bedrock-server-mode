@@ -1,25 +1,11 @@
 // 상점 NPC를 누르거나 치면 상점이 열려요.
-// 운영자가 웅크린 채로 특별 상점 주인을 누르거나 치면 상점 대신 관리자 메뉴가 열려요 (게임 안 어디에도 안내하지 않아요).
-import { PlayerPermissionLevel, system, world } from "@minecraft/server";
-import { openAdmin } from "../admin.js";
+import { system, world } from "@minecraft/server";
 import { NPC_TYPE, shopTag } from "../config.js";
 import { runExclusive } from "../util/forms.js";
 import { openBuyShop, openSellShop, openSpecialShop } from "./shops.js";
-function isOperator(player) {
-    try {
-        return player.playerPermissionLevel === PlayerPermissionLevel.Operator;
-    }
-    catch {
-        return false;
-    }
-}
-function openShopFor(player, npc, sneaking) {
+function openShopFor(player, npc) {
     if (!player.isValid || !npc.isValid)
         return;
-    if (sneaking && npc.hasTag(shopTag("special")) && isOperator(player)) {
-        openAdmin(player);
-        return;
-    }
     let flow;
     if (npc.hasTag(shopTag("special")))
         flow = openSpecialShop;
@@ -40,8 +26,7 @@ export function setupShopNpcs() {
         ev.cancel = true;
         const player = ev.player;
         const npc = ev.target;
-        const sneaking = player.isSneaking;
-        system.run(() => openShopFor(player, npc, sneaking));
+        system.run(() => openShopFor(player, npc));
     });
     // 치기 (폰에서 화면을 톡 누르면 공격이 되는 경우)
     world.afterEvents.entityHitEntity.subscribe((ev) => {
@@ -49,8 +34,7 @@ export function setupShopNpcs() {
             return;
         if (ev.damagingEntity.typeId !== "minecraft:player")
             return;
-        const player = ev.damagingEntity;
-        openShopFor(player, ev.hitEntity, player.isSneaking);
+        openShopFor(ev.damagingEntity, ev.hitEntity);
     });
     // NPC는 어떤 방법으로도 다치지 않아요 (엔티티 설정에도 막혀 있어요)
     world.beforeEvents.entityHurt.subscribe((ev) => {

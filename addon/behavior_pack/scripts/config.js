@@ -1,5 +1,7 @@
 // 애드온 전체에서 쓰는 설정 값
 export const NPC_TYPE = "econ:shop_npc";
+/** 이 태그가 있는 사람은 땅·스폰 보호를 받지 않고, /관리 메뉴와 관리자 가이드북을 써요 (/tag 명령어로 붙여요) */
+export const ADMIN_TAG = "econ_admin";
 export const SHOPS = [
     { type: "special", name: "특별 상점", x: 15, z: 21, baby: true, roof: "minecraft:purple_wool", signLine: "귀환권·저장권·땅" },
     { type: "buy", name: "구매 상점", x: 9, z: 21, baby: false, roof: "minecraft:lime_wool", signLine: "물건 사기" },

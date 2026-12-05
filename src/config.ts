@@ -2,6 +2,9 @@
 
 export const NPC_TYPE = "econ:shop_npc";
 
+/** 이 태그가 있는 사람은 땅·스폰 보호를 받지 않고, /관리 메뉴와 관리자 가이드북을 써요 (/tag 명령어로 붙여요) */
+export const ADMIN_TAG = "econ_admin";
+
 export type ShopType = "special" | "buy" | "sell";
 
 export interface ShopSpot {

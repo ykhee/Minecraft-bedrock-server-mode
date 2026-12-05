@@ -34,8 +34,7 @@ import {
 import { allLands, getLand, zoneAt } from "./store.js";
 import { LAND_TICKET_ID } from "./ticket.js";
 
-/** 이 태그가 있는 플레이어는 보호를 받지 않고 무엇이든 할 수 있어요 (관리자용, /tag 명령어로 붙여요) */
-export const ADMIN_TAG = "econ_admin";
+import { ADMIN_TAG } from "../config.js";
 
 const OVERWORLD = "minecraft:overworld";
 const TNT = "minecraft:tnt";

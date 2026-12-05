@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "econ:guide_admin",
+      "menu_category": { "category": "none" }
+    },
+    "components": {
+      "minecraft:display_name": { "value": "관리자 가이드북" },
+      "minecraft:icon": "econ_book",
+      "minecraft:max_stack_size": 1,
+      "minecraft:interact_button": true,
+      "minecraft:glint": true
+    }
+  }
+}
