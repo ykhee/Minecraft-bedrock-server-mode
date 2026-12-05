@@ -6,9 +6,12 @@
   "mixins": [
     "FireBlockMixin",
     "FlowingFluidMixin",
+    "HorseInventoryAccessor",
     "ItemEntityMixin",
     "ItemStackMixin",
     "LavaFluidMixin",
+    "MountInventoryMixin",
+    "NautilusInventoryAccessor",
     "ProjectileMixin",
     "ServerExplosionMixin",
     "VehicleEntityMixin"

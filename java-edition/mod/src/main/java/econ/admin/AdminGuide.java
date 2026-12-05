@@ -177,7 +177,11 @@ public final class AdminGuide {
 
     public static boolean entityHasBook(Entity e) {
         if (e instanceof Player) return false;
-        return e instanceof Container c && containerHasBook(c);
+        if (e instanceof Container c) return containerHasBook(c);
+        // 말·당나귀·라마·앵무조개의 보관함
+        if (e instanceof net.minecraft.world.entity.animal.equine.AbstractHorse h) return containerHasBook(((econ.mixin.HorseInventoryAccessor) h).econ$getInventory());
+        if (e instanceof net.minecraft.world.entity.animal.nautilus.AbstractNautilus n) return containerHasBook(((econ.mixin.NautilusInventoryAccessor) n).econ$getInventory());
+        return false;
     }
 
     public static void locked(ServerPlayer p) {

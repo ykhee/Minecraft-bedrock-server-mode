@@ -1,5 +1,7 @@
 # 경제 서버 애드온 (마인크래프트 베드락)
 
+> 이 폴더는 **베드락 에디션**용이에요. 자바 에디션용 모드는 [java-edition](../java-edition/README.md)에 있어요 (기능·규칙·가격은 같아요).
+
 친구 6명이 함께 하는 **경제 서버**용 마인크래프트 베드락 애드온이에요.
 물건을 팔아 돈을 벌고, 그 돈으로 물건과 땅을 사고, 산 땅은 다른 사람이 건드리지 못하게 보호돼요.
 
@@ -56,7 +58,7 @@
 ## 폴더 구조
 
 ```
-.
+bedrock-edition/
 ├── addon/                  애드온 본체 (그대로 마인크래프트에 넣을 수 있는 팩 2개)
 │   ├── behavior_pack/      행동 팩: 아이템·NPC 정의, scripts/ (src/를 빌드한 결과, 직접 고치지 않아요)
 │   └── resource_pack/      리소스 팩: NPC 모습, 아이템 그림, 한국어 문구
@@ -75,7 +77,7 @@
 
 ## 직접 고쳐서 빌드하기
 
-필요한 것: [Node.js](https://nodejs.org/) 20 이상, Python 3 (`.mcaddon` 묶기에 써요)
+필요한 것: [Node.js](https://nodejs.org/) 20 이상, Python 3 (`.mcaddon` 묶기에 써요). 아래 명령어는 `bedrock-edition` 폴더에서 실행해요.
 
 ```bash
 npm install

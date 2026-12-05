@@ -100,6 +100,12 @@ public final class Ticket {
             }
             String def = Money.name(p) + "의 땅 " + (State.landsOf(Money.id(p)).size() + 1);
             Ui.text(p, "땅 이름", "땅 이름을 정해 주세요 (최대 24자)", def, typed -> {
+                // '취소'를 쓰거나 2분 동안 입력하지 않으면 돈을 내지 않고 그만둬요
+                if (typed == null) {
+                    p.sendSystemMessage(Ui.text("§7땅 사기를 취소했어요. 소유권과 돈은 그대로예요."));
+                    done.run();
+                    return;
+                }
                 String name = cleanName(typed);
                 if (name.isEmpty()) name = def;
                 // 창을 보는 동안 바뀌었을 수 있어서 다시 확인해요
