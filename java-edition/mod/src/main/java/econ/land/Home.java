@@ -32,7 +32,7 @@ import net.minecraft.world.level.Level;
 public final class Home {
     private Home() {}
 
-    private static final String HOME_NAME = "집";
+    private static final String HOME_NAME = Prices.HOME_STAND_NAME;
 
     /** 내 땅이 맞으면 최신 정보를 돌려줘요 */
     private static Land mine(ServerPlayer p, int id) {

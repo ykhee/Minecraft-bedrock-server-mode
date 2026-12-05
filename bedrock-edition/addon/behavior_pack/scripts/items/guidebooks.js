@@ -71,7 +71,7 @@ function shopBook() {
             body: () => [
                 `위치: ${shopPos("special")} (아기 주민)`,
                 "",
-                ...[SPECIAL_ITEMS.returnTicket, SPECIAL_ITEMS.inventoryTicket, SPECIAL_ITEMS.landTicket].map((e) => `${e.name}: ${won(e.buy)}`),
+                ...[SPECIAL_ITEMS.returnTicket, SPECIAL_ITEMS.inventoryTicket, SPECIAL_ITEMS.landTicket, SPECIAL_ITEMS.homeStand].map((e) => `${e.name}: ${won(e.buy)}`),
                 "",
                 `땅값은 따로 1칸에 ${won(LAND_PRICE_PER_BLOCK)}이에요. 땅 소유권 값은 수수료예요.`,
             ].join("\n"),
@@ -147,9 +147,10 @@ function itemBook() {
             ].join("\n"),
         },
         {
-            title: "'집' 갑옷 거치대 만들기",
+            title: "'집' 갑옷 거치대",
             body: () => [
-                "모루에서 이름표에 '집'이라고 쓰고, 내 땅 안의 갑옷 거치대에 쓰면 돼요.",
+                `특별 상점에서 ${won(SPECIAL_ITEMS.homeStand.buy)}에 살 수 있어요. 내 땅 안에 놓기만 하면 돼요.`,
+                "직접 만들려면: 모루에서 이름표에 '집'이라고 쓰고, 내 땅 안의 갑옷 거치대에 써요.",
                 `그러면 ${home}에서 그 땅을 골라 순간이동할 수 있어요.`,
                 "한 땅에 여러 개 있으면 처음 찾은 하나로 이동해요.",
             ].join("\n"),

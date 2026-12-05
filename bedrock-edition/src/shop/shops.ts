@@ -7,6 +7,7 @@ import {
   Category,
   SELL_CATEGORIES,
   SellEntry,
+  HOME_STAND_NAME,
   SPECIAL_ITEMS,
   SUSPICIOUS_STEW_EFFECTS,
   findSellEntry,
@@ -115,6 +116,7 @@ async function buyCategory(player: Player, cat: Category<BuyEntry>): Promise<boo
 
 function makeBuyStack(entry: BuyEntry, amount: number): ItemStack {
   if (entry.special === "water_bottle") return Potions.resolve("minecraft:water", "Consume");
+  if (entry.special === "home_stand") return makeHomeStand(amount);
   if (entry.id.startsWith("econ:")) return makeSpecialItem(entry.id, amount);
   return markPurchased(new ItemStack(entry.id, amount));
 }
@@ -193,12 +195,21 @@ function giveSuspiciousStews(player: Player, qty: number): number {
 // 특별 상점
 // ─────────────────────────────────────────────────────────────
 
-const SPECIAL_LIST = [SPECIAL_ITEMS.returnTicket, SPECIAL_ITEMS.inventoryTicket, SPECIAL_ITEMS.landTicket];
+const SPECIAL_LIST = [SPECIAL_ITEMS.returnTicket, SPECIAL_ITEMS.inventoryTicket, SPECIAL_ITEMS.landTicket, SPECIAL_ITEMS.homeStand];
 const SPECIAL_DESC: Record<string, string> = {
   [SPECIAL_ITEMS.returnTicket.id]: "3초 꾹 누르면 그 자리를 저장, 다음에 1.5초 꾹 누르면 그곳으로 이동해요. (1회용)",
   [SPECIAL_ITEMS.inventoryTicket.id]: "갖고만 있으면 죽을 때 인벤토리·갑옷·경험치를 지켜주고 1장이 사라져요.",
   [SPECIAL_ITEMS.landTicket.id]: "오버월드에서 들고 블록 두 곳을 누르면 그 직사각형 땅을 살 수 있어요. 땅값은 1칸에 3,000원이고, 지금 내는 돈은 수수료예요.",
+  [SPECIAL_ITEMS.homeStand.id]: "이름이 '집'인 갑옷 거치대예요. 내 땅 안에 놓으면 /집 메뉴의 순간이동이 이 거치대로 데려다줘요.",
 };
+
+/** 특별 상점의 '집' 갑옷 거치대 */
+export function makeHomeStand(amount: number): ItemStack {
+  const s = new ItemStack(SPECIAL_ITEMS.homeStand.id, amount);
+  s.nameTag = HOME_STAND_NAME;
+  s.setLore(["§7내 땅 안에 놓으면 /집 순간이동 위치가 돼요"]);
+  return s;
+}
 
 export async function openSpecialShop(player: Player): Promise<void> {
   for (;;) {
@@ -212,7 +223,7 @@ export async function openSpecialShop(player: Player): Promise<void> {
     const e = SPECIAL_LIST[sel];
     const ok = await confirm(player, e.name, `${SPECIAL_DESC[e.id]}\n\n가격: ${won(e.buy)}\n${moneyLine(player)}`, "§2살게요", "뒤로");
     if (!ok) continue;
-    await buyItem(player, { id: e.id, name: e.name, buy: e.buy, group: "특별" });
+    await buyItem(player, { id: e.id, name: e.name, buy: e.buy, group: "특별", ...(e.id === SPECIAL_ITEMS.homeStand.id ? { special: "home_stand" as const } : {}) });
   }
 }
 

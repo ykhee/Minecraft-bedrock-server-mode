@@ -109,6 +109,7 @@ public final class Shops {
 
     private static ItemStack makeBuyStack(Prices.BuyEntry e, int amount) {
         if ("water_bottle".equals(e.special)) return PotionContents.createItemStack(Items.POTION, Potions.WATER);
+        if ("home_stand".equals(e.special)) return EconItems.homeStand(amount);
         if (e.id.startsWith("econ:")) return EconItems.make(e.id, amount);
         return EconItems.markPurchased(Ids.stack(e.id, amount));
     }
@@ -210,6 +211,7 @@ public final class Shops {
     private static String specialDesc(String id) {
         if (id.equals(Prices.RETURN_TICKET.id)) return "3초 꾹 누르면 그 자리를 저장, 다음에 1.5초 꾹 누르면 그곳으로 이동해요. (1회용)";
         if (id.equals(Prices.INVENTORY_TICKET.id)) return "갖고만 있으면 죽을 때 인벤토리·갑옷·경험치를 지켜주고 1장이 사라져요.";
+        if (id.equals(Prices.HOME_STAND.id)) return "이름이 '집'인 갑옷 거치대예요. 내 땅 안에 놓으면 /집 메뉴의 순간이동이 이 거치대로 데려다줘요.";
         return "오버월드에서 들고 블록 두 곳을 누르면 그 직사각형 땅을 살 수 있어요. 땅값은 1칸에 "
             + Format.won(Prices.LAND_PRICE_PER_BLOCK) + "이고, 지금 내는 돈은 수수료예요.";
     }
@@ -232,6 +234,7 @@ public final class Shops {
                 be.name = e.name;
                 be.buy = e.buy;
                 be.group = "특별";
+                if (e == Prices.HOME_STAND) be.special = "home_stand";
                 buyItem(p, be, () -> openSpecial(p));
             });
         });

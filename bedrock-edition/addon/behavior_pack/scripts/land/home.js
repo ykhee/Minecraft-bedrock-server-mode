@@ -1,7 +1,7 @@
 // /집: 내 땅 목록과 관리 메뉴 (오버월드에서만)
 // 순간이동 · 경계 보기 · 허락 · 허락 취소 · 이름 바꾸기 · 땅 합치기 · 땅 포기
 import { system, world } from "@minecraft/server";
-import { LAND_REFUND_RATE } from "../data/prices.js";
+import { HOME_STAND_NAME, LAND_REFUND_RATE } from "../data/prices.js";
 import { addLog } from "../log.js";
 import { addMoney } from "../money.js";
 import { comma, roundWon, won, xyz } from "../util/format.js";
@@ -10,7 +10,7 @@ import { boundingRect, landOutlineNear, landsTouch, rectsContain } from "./geome
 import { allLands, getLand, landArea, landsOf, mergeLands, removeLand, saveLand } from "./store.js";
 import { cleanLandName } from "./ticket.js";
 const OVERWORLD = "minecraft:overworld";
-const HOME_NAME = "집";
+const HOME_NAME = HOME_STAND_NAME;
 const ARMOR_STAND = "minecraft:armor_stand";
 function overworld() {
     return world.getDimension(OVERWORLD);
@@ -400,7 +400,39 @@ export function openHome(player) {
     }
     runExclusive(player, () => landList(player));
 }
+/** 최근에 '집' 거치대를 놓으려고 누른 곳 (놓인 거치대에 이름을 붙여 주려고 기억해요) */
+const recentHomePlace = [];
+/**
+ * 이름이 '집'인 갑옷 거치대 아이템을 놓으면, 놓인 거치대에도 '집' 이름이 붙게 해요.
+ * (원래 게임이 아이템 이름을 옮겨 주지 않는 경우를 위한 안전장치예요)
+ */
+function setupHomeStandNaming() {
+    world.afterEvents.playerInteractWithBlock.subscribe((ev) => {
+        const item = ev.beforeItemStack;
+        if (!item || item.typeId !== ARMOR_STAND || item.nameTag !== HOME_NAME)
+            return;
+        recentHomePlace.push({ dim: ev.player.dimension.id, loc: ev.block.location, tick: system.currentTick });
+        if (recentHomePlace.length > 20)
+            recentHomePlace.shift();
+    });
+    world.afterEvents.entitySpawn.subscribe((ev) => {
+        const e = ev.entity;
+        if (!e.isValid || e.typeId !== ARMOR_STAND || e.nameTag)
+            return;
+        const now = system.currentTick;
+        const i = recentHomePlace.findIndex((r) => now - r.tick <= 10 &&
+            r.dim === e.dimension.id &&
+            Math.abs(r.loc.x + 0.5 - e.location.x) <= 2 &&
+            Math.abs(r.loc.y - e.location.y) <= 3 &&
+            Math.abs(r.loc.z + 0.5 - e.location.z) <= 2);
+        if (i < 0)
+            return;
+        recentHomePlace.splice(i, 1);
+        e.nameTag = HOME_NAME;
+    });
+}
 export function setupHomes() {
+    setupHomeStandNaming();
     system.runInterval(refreshHomes, 100);
     system.runInterval(drawBorders, 10);
     world.afterEvents.playerLeave.subscribe((ev) => borderViews.delete(ev.playerId));

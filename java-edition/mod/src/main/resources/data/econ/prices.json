@@ -18,6 +18,11 @@
    "id": "econ:land_ticket",
    "name": "땅 소유권",
    "buy": 30000
+  },
+  "homeStand": {
+   "id": "minecraft:armor_stand",
+   "name": "'집' 갑옷 거치대",
+   "buy": 10000
   }
  },
  "guidebooks": [
@@ -2126,54 +2131,6 @@
  ],
  "buy": [
   {
-   "id": "crop",
-   "name": "농작물",
-   "items": [
-    {
-     "id": "minecraft:carrot",
-     "name": "당근",
-     "buy": 63,
-     "group": "농작물"
-    },
-    {
-     "id": "minecraft:potato",
-     "name": "감자",
-     "buy": 63,
-     "group": "농작물"
-    },
-    {
-     "id": "minecraft:beetroot",
-     "name": "비트",
-     "buy": 75,
-     "group": "농작물"
-    },
-    {
-     "id": "minecraft:melon_slice",
-     "name": "수박 조각",
-     "buy": 38,
-     "group": "농작물"
-    },
-    {
-     "id": "minecraft:sweet_berries",
-     "name": "달콤한 열매",
-     "buy": 38,
-     "group": "농작물"
-    },
-    {
-     "id": "minecraft:glow_berries",
-     "name": "발광 열매",
-     "buy": 50,
-     "group": "농작물"
-    },
-    {
-     "id": "minecraft:apple",
-     "name": "사과",
-     "buy": 188,
-     "group": "농작물"
-    }
-   ]
-  },
-  {
    "id": "weapon",
    "name": "무기",
    "items": [
@@ -2541,48 +2498,6 @@
      "id": "minecraft:cake",
      "name": "케이크",
      "buy": 488,
-     "group": "음식"
-    },
-    {
-     "id": "minecraft:carrot",
-     "name": "당근",
-     "buy": 63,
-     "group": "음식"
-    },
-    {
-     "id": "minecraft:potato",
-     "name": "감자",
-     "buy": 63,
-     "group": "음식"
-    },
-    {
-     "id": "minecraft:beetroot",
-     "name": "비트",
-     "buy": 75,
-     "group": "음식"
-    },
-    {
-     "id": "minecraft:melon_slice",
-     "name": "수박 조각",
-     "buy": 38,
-     "group": "음식"
-    },
-    {
-     "id": "minecraft:sweet_berries",
-     "name": "달콤한 열매",
-     "buy": 38,
-     "group": "음식"
-    },
-    {
-     "id": "minecraft:glow_berries",
-     "name": "발광 열매",
-     "buy": 50,
-     "group": "음식"
-    },
-    {
-     "id": "minecraft:apple",
-     "name": "사과",
-     "buy": 188,
      "group": "음식"
     },
     {

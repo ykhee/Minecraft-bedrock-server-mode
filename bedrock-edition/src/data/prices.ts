@@ -4,7 +4,7 @@
 /** 판매 상점 분류 */
 export type SellCategoryId = "mineral" | "crop" | "monster" | "weapon" | "food" | "misc" | "guide";
 /** 구매 상점 분류 */
-export type BuyCategoryId = "crop" | "weapon" | "food" | "guide";
+export type BuyCategoryId = "weapon" | "food" | "guide";
 
 export interface SellEntry {
   /** 아이템 ID (예: "minecraft:coal") */
@@ -24,7 +24,7 @@ export interface BuyEntry {
   buy: number;
   group: string;
   /** 특별한 방법으로 만드는 아이템 */
-  special?: "water_bottle" | "suspicious_stew";
+  special?: "water_bottle" | "suspicious_stew" | "home_stand";
 }
 
 export interface Category<T> {
@@ -53,7 +53,12 @@ export const SPECIAL_ITEMS = {
   returnTicket: { id: "econ:return_ticket", name: "귀환권", buy: 30000 },
   inventoryTicket: { id: "econ:inventory_ticket", name: "인벤토리 저장권", buy: 90000 },
   landTicket: { id: "econ:land_ticket", name: "땅 소유권", buy: 30000 },
+  /** 이름이 '집'인 원래 게임의 갑옷 거치대 (/집 순간이동 위치) */
+  homeStand: { id: "minecraft:armor_stand", name: "'집' 갑옷 거치대", buy: 10000 },
 } as const;
+
+/** '집' 갑옷 거치대의 이름 (/집 순간이동이 이 이름의 거치대를 찾아요) */
+export const HOME_STAND_NAME = "집";
 
 /** 저장된 귀환권 (상점에서 팔지 않음) */
 export const SAVED_RETURN_TICKET_ID = "econ:return_ticket_saved";
@@ -460,8 +465,6 @@ function fromSell(group: string, ids: string[]): BuyEntry[] {
   });
 }
 
-const BUY_CROP_IDS = ["carrot", "potato", "beetroot", "melon_slice", "sweet_berries", "glow_berries", "apple"];
-
 const BUY_GEAR: BuyEntry[] = [];
 for (const kind of GEAR_KINDS) {
   for (const m of BUYABLE_GEAR_MATERIALS) {
@@ -471,7 +474,6 @@ for (const kind of GEAR_KINDS) {
 }
 
 export const BUY_CATEGORIES: Category<BuyEntry>[] = [
-  { id: "crop", name: "농작물", items: fromSell("농작물", BUY_CROP_IDS) },
   { id: "weapon", name: "무기", items: [...BUY_GEAR, ...fromSell("기타 장비", ["shield", "wolf_armor"])] },
   {
     id: "food",
@@ -481,7 +483,6 @@ export const BUY_CATEGORIES: Category<BuyEntry>[] = [
         "golden_carrot", "cooked_beef", "cooked_porkchop", "cooked_chicken", "cooked_mutton", "cooked_rabbit",
         "cooked_cod", "cooked_salmon", "bread", "cookie", "baked_potato", "golden_apple", "pumpkin_pie", "cake",
       ]),
-      ...fromSell("음식", BUY_CROP_IDS),
       ...fromSell("음식", ["mushroom_stew", "rabbit_stew", "honey_bottle"]),
       { id: mc("potion"), name: "물병", buy: 20, group: "음식", special: "water_bottle" },
       { ...fromSell("음식", ["suspicious_stew"])[0], name: "수상한 스튜 (효과 랜덤)", special: "suspicious_stew" },

@@ -58,6 +58,10 @@ public final class Prices {
     public static final Special RETURN_TICKET = DATA.special.get("returnTicket");
     public static final Special INVENTORY_TICKET = DATA.special.get("inventoryTicket");
     public static final Special LAND_TICKET = DATA.special.get("landTicket");
+    /** 이름이 '집'인 원래 게임의 갑옷 거치대 (/집 순간이동 위치) */
+    public static final Special HOME_STAND = DATA.special.get("homeStand");
+    /** '집' 갑옷 거치대의 이름 */
+    public static final String HOME_STAND_NAME = "집";
     /** 저장된 귀환권 (상점에서 팔지 않음) */
     public static final String SAVED_RETURN_TICKET_ID = "econ:return_ticket_saved";
     /** 관리자 가이드북 (상점에 없음) */
@@ -85,7 +89,7 @@ public final class Prices {
 
     public static Category<SellEntry> findSellCategory(String id) { return SELL_CAT_BY_ID.get(id); }
 
-    public static List<Special> specials() { return List.of(RETURN_TICKET, INVENTORY_TICKET, LAND_TICKET); }
+    public static List<Special> specials() { return List.of(RETURN_TICKET, INVENTORY_TICKET, LAND_TICKET, HOME_STAND); }
 
     public static String guideName(String id) {
         for (Named g : GUIDEBOOKS) if (g.id.equals(id)) return g.name;

@@ -97,4 +97,20 @@ class PricesTest {
             }
         }
     }
+
+    @Test @DisplayName("구매 상점에는 농작물이 없고, 농작물은 모두 판매 상점에서 팔 수 있어요")
+    void noCropsInBuyShop() {
+        for (Prices.Category<Prices.BuyEntry> c : Prices.BUY_CATEGORIES) assertFalse(c.id.equals("crop"));
+        for (String id : List.of("carrot", "potato", "beetroot", "melon_slice", "sweet_berries", "glow_berries", "apple")) {
+            assertTrue(sell(id) != null, id);
+            assertTrue(allBuy().stream().noneMatch(e -> e.id.equals("minecraft:" + id)), "구매 상점에 남아 있어요: " + id);
+        }
+    }
+
+    @Test @DisplayName("특별 상점의 '집' 갑옷 거치대는 10,000원")
+    void homeStand() {
+        assertEquals("minecraft:armor_stand", Prices.HOME_STAND.id);
+        assertEquals(10000, Prices.HOME_STAND.buy);
+        assertTrue(Prices.specials().contains(Prices.HOME_STAND));
+    }
 }

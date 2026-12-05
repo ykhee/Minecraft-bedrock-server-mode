@@ -97,8 +97,24 @@ test("물병은 20원, 수상한 스튜는 효과 9가지", () => {
 test("한 분류 안에서 아이템이 겹치지 않아요", () => {
   for (const c of [...p.SELL_CATEGORIES, ...p.BUY_CATEGORIES]) {
     const ids = c.items.map((e) => e.id);
-    // 구매 상점 '음식'은 농작물을 다시 보여줘요 (명세서대로)
     const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
-    if (c.id !== "food") assert.deepEqual(dupes, [], c.id);
+    assert.deepEqual(dupes, [], c.id);
   }
+});
+
+test("구매 상점에는 농작물이 없고, 농작물은 모두 판매 상점에서 팔 수 있어요", () => {
+  const crop = p.SELL_CATEGORIES.find((c) => c.id === "crop");
+  assert.ok(crop);
+  assert.ok(!p.BUY_CATEGORIES.some((c) => c.id === "crop"));
+  const cropIds = new Set(crop.items.filter((e) => e.group === "농작물").map((e) => e.id));
+  for (const id of ["carrot", "potato", "beetroot", "melon_slice", "sweet_berries", "glow_berries", "apple"]) {
+    assert.ok(cropIds.has("minecraft:" + id), id);
+    assert.ok(!allBuy.some((e) => e.id === "minecraft:" + id), "구매 상점에 남아 있어요: " + id);
+  }
+});
+
+test("특별 상점의 '집' 갑옷 거치대는 10,000원", () => {
+  assert.equal(p.SPECIAL_ITEMS.homeStand.id, "minecraft:armor_stand");
+  assert.equal(p.SPECIAL_ITEMS.homeStand.buy, 10000);
+  assert.equal(p.HOME_STAND_NAME, "집");
 });

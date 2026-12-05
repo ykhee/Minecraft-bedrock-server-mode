@@ -95,6 +95,14 @@ public final class EconItems {
             List.of("오버월드에서 들고 블록 두 곳을 누르면", "그 직사각형 땅을 살 수 있어요 (1칸에 3,000원)", "웅크리고 누르면 다시 고르기"));
     }
 
+    /** 특별 상점의 '집' 갑옷 거치대: 원래 게임의 갑옷 거치대에 이름 '집'을 붙인 것. 놓으면 거치대 이름도 '집'이 돼요 */
+    public static ItemStack homeStand(int count) {
+        ItemStack s = Ids.stack(Prices.HOME_STAND.id, count);
+        s.set(DataComponents.CUSTOM_NAME, Component.literal(Prices.HOME_STAND_NAME).withStyle(st -> st.withItalic(false)));
+        s.set(DataComponents.LORE, new ItemLore(List.of(Ui.text("§7내 땅 안에 놓으면 /집 순간이동 위치가 돼요"))));
+        return s;
+    }
+
     /** 가이드북 (글이 쓰인 책) */
     public static ItemStack guidebook(String econId) {
         ItemStack s = base("minecraft:written_book", econId, Prices.guideName(econId), 1, List.of("들고 누르면 열려요"));
@@ -108,6 +116,7 @@ public final class EconItems {
         if (econId.equals(Prices.RETURN_TICKET.id)) return returnTicket(count);
         if (econId.equals(Prices.INVENTORY_TICKET.id)) return inventoryTicket(count);
         if (econId.equals(Prices.LAND_TICKET.id)) return landTicket(count);
+        if (econId.equals(Prices.HOME_STAND.id)) return homeStand(count);
         for (Prices.Named g : Prices.GUIDEBOOKS) if (g.id.equals(econId)) return guidebook(econId);
         throw new IllegalArgumentException("모르는 아이템: " + econId);
     }
