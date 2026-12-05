@@ -9,7 +9,7 @@ export function getMoney(playerId: string): number {
   return Math.max(0, Math.floor(v));
 }
 
-function setMoney(playerId: string, amount: number): void {
+export function setMoney(playerId: string, amount: number): void {
   world.setDynamicProperty(PROP.money(playerId), Math.max(0, Math.round(amount)));
 }
 

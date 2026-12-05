@@ -8,7 +8,7 @@ export function getMoney(playerId) {
         return 0;
     return Math.max(0, Math.floor(v));
 }
-function setMoney(playerId, amount) {
+export function setMoney(playerId, amount) {
     world.setDynamicProperty(PROP.money(playerId), Math.max(0, Math.round(amount)));
 }
 /** 돈을 더해요 (amount는 0 이상). 더한 뒤 잔액을 돌려줘요. */

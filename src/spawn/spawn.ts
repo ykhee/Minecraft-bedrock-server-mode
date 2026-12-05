@@ -200,7 +200,33 @@ export function ensureSpawnBuilt(): void {
     });
 }
 
-async function buildSpawn(): Promise<void> {
+/** 관리자용: 저장된 바닥 높이로 스폰지역을 처음처럼 다시 지어요. 이미 짓는 중이면 false */
+export function rebuildSpawn(): boolean {
+  if (building) return false;
+  building = true;
+  buildSpawn(spawnFloorY())
+    .catch((e) => console.warn("[econ] 스폰지역 다시 짓기 실패: " + e))
+    .finally(() => {
+      building = false;
+    });
+  return true;
+}
+
+/** 관리자용: 상점 NPC를 모두 지우고 새로 만들어요. 스폰지역이 불러와져 있지 않으면 false */
+export function recreateNpcs(): boolean {
+  const F = spawnFloorY();
+  if (F === undefined) return false;
+  const dim = world.getDimension("minecraft:overworld");
+  if (!SHOPS.every((s) => dim.isChunkLoaded(npcHome(s, F)))) return false;
+  for (const e of dim.getEntities({ type: NPC_TYPE })) e.remove();
+  missingNpc.clear();
+  ensureNpcs(true);
+  return true;
+}
+
+/** floor를 주면 그 높이로 다시 지어요 (관리자의 다시 짓기) */
+async function buildSpawn(floor?: number): Promise<void> {
+  const rebuild = floor !== undefined;
   const dim = world.getDimension("minecraft:overworld");
   const tam = world.tickingAreaManager;
   try {
@@ -222,7 +248,7 @@ async function buildSpawn(): Promise<void> {
     return;
   }
   world.sendMessage("§e[경제 서버] 스폰지역과 상점을 짓고 있어요. 잠시만 기다려 주세요...");
-  const F = findFloor(dim);
+  const F = floor ?? findFloor(dim);
   await runJobAsync(buildJob(dim, F));
 
   world.setDynamicProperty(PROP.floorY, F);
@@ -232,7 +258,9 @@ async function buildSpawn(): Promise<void> {
   ensureNpcs(true);
 
   for (const p of world.getAllPlayers()) {
-    if (p.dimension.id === "minecraft:overworld") p.teleport({ x: 0.5, y: F + 1, z: 0.5 });
+    if (p.dimension.id !== "minecraft:overworld") continue;
+    // 다시 지을 때는 스폰지역 안에 있던 사람만 광장 가운데로 옮겨요.
+    if (!rebuild || inSpawnArea(p.dimension.id, p.location)) p.teleport({ x: 0.5, y: F + 1, z: 0.5 });
   }
   world.sendMessage("§a[경제 서버] 스폰지역이 완성됐어요! 상점은 남쪽(z=21)에 있어요.");
   try {

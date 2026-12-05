@@ -1,6 +1,7 @@
 // 땅 소유권: 오버월드에서 블록 2개를 눌러 꼭짓점을 정하고, 가격을 확인하고, 이름을 정하면 내 땅이 돼요.
 import { Player, system, world } from "@minecraft/server";
 import { LAND_PRICE_PER_BLOCK, SPECIAL_ITEMS } from "../data/prices.js";
+import { addLog } from "../log.js";
 import { addMoney, flashActionBar, getMoney, trySpend } from "../money.js";
 import { comma, won } from "../util/format.js";
 import { askText, confirm, notice, runExclusive } from "../util/forms.js";
@@ -111,6 +112,7 @@ async function purchaseFlow(player: Player, rect: Rect): Promise<void> {
     allowed: [],
     paid: price,
   });
+  addLog("땅 구매", [player.name], `${player.name}: '${land.name}' ${comma(area)}칸 -${won(price)}`);
   player.sendMessage(
     `§a땅 '${land.name}'을(를) 샀어요! §7(${comma(area)}칸, ${won(price)})§r\n` +
       "§7/집 에서 친구 허락, 이름 바꾸기, 땅 합치기 등을 할 수 있어요.",

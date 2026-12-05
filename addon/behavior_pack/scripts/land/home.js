@@ -2,6 +2,7 @@
 // 순간이동 · 경계 보기 · 허락 · 허락 취소 · 이름 바꾸기 · 땅 합치기 · 땅 포기
 import { system, world } from "@minecraft/server";
 import { LAND_REFUND_RATE } from "../data/prices.js";
+import { addLog } from "../log.js";
 import { addMoney } from "../money.js";
 import { comma, roundWon, won, xyz } from "../util/format.js";
 import { askText, confirm, menu, notice, runExclusive } from "../util/forms.js";
@@ -22,11 +23,11 @@ function mine(player, id) {
 function dist(a, b) {
     return Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 }
-function centerText(land) {
+export function centerText(land) {
     const r = land.rects[0];
     return `(${Math.floor((r.x1 + r.x2) / 2)}, ${Math.floor((r.z1 + r.z2) / 2)})`;
 }
-function infoText(land) {
+export function infoText(land) {
     const lines = [
         `크기: ${comma(landArea(land))}칸 · 땅값 ${won(land.paid)}`,
         "범위:",
@@ -281,6 +282,7 @@ async function abandon(player, land) {
         return true;
     removeLand(fresh.id);
     addMoney(player.id, refund);
+    addLog("땅 포기", [player.name], `${player.name}: '${fresh.name}' 포기 +${won(refund)}`);
     player.sendMessage(`§e'${fresh.name}'을(를) 포기하고 ${won(refund)}을 돌려받았어요.`);
     return true;
 }
@@ -291,7 +293,7 @@ const BORDER_SECONDS = 30;
 /** 플레이어 주변 이만큼(블록) 안의 경계만 그려요 */
 const BORDER_RADIUS = 32;
 const borderViews = new Map();
-function showBorder(player, land) {
+export function showBorder(player, land) {
     borderViews.set(player.id, { landId: land.id, until: system.currentTick + BORDER_SECONDS * 20 });
     const b = boundingRect(land.rects);
     const loc = player.location;

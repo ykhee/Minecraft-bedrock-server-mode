@@ -11,6 +11,7 @@ import {
   SUSPICIOUS_STEW_EFFECTS,
   findSellEntry,
 } from "../data/prices.js";
+import { addLog } from "../log.js";
 import { addMoney, getMoney, trySpend } from "../money.js";
 import { comma, won } from "../util/format.js";
 import { askAmount, confirm, menu, notice } from "../util/forms.js";
@@ -167,6 +168,7 @@ async function buyItem(player: Player, entry: BuyEntry): Promise<void> {
   } else {
     dropped = giveMany(player, qty, (n) => makeBuyStack(entry, n));
   }
+  addLog("구매", [player.name], `${player.name}: ${entry.name} ${comma(qty)}개 -${won(cost)}`);
   player.sendMessage(`§a${entry.name} ${comma(qty)}개를 ${won(cost)}에 샀어요. §7(남은 돈 ${won(getMoney(player.id))})`);
   if (dropped > 0) player.sendMessage(`§e인벤토리가 가득 차서 ${dropped}개를 발밑에 떨어뜨렸어요.`);
   player.playSound("random.orb");
@@ -364,6 +366,7 @@ async function sellOffer(player: Player, cat: Category<SellEntry>, offer: Offer)
     return;
   }
   const r = sellMatching(player, (s, unit) => s.typeId === offer.typeId && unit === offer.unit, qty);
+  if (r.sold > 0) addLog("판매", [player.name], `${player.name}: ${offer.name} ${comma(r.sold)}개 +${won(r.earned)}`);
   player.sendMessage(`§a${offer.name} ${comma(r.sold)}개를 ${won(r.earned)}에 팔았어요. §7(보유 ${won(getMoney(player.id))})`);
   player.playSound("random.orb");
 }
@@ -383,6 +386,7 @@ async function sellAll(player: Player, cat: Category<SellEntry>): Promise<void> 
   if (!ok) return;
   const ids = new Set(cat.items.map((e) => e.id));
   const r = sellMatching(player, (s) => ids.has(s.typeId), Number.MAX_SAFE_INTEGER);
+  if (r.sold > 0) addLog("판매", [player.name], `${player.name}: ${cat.name} 모두 팔기 ${comma(r.sold)}개 +${won(r.earned)}`);
   player.sendMessage(`§a${cat.name} 분류 물건 ${comma(r.sold)}개를 ${won(r.earned)}에 팔았어요. §7(보유 ${won(getMoney(player.id))})`);
   player.playSound("random.orb");
 }

@@ -1,7 +1,8 @@
-// 명령어: /집 (/home), /송금 (/send), /순위 (/rank)
+// 명령어: /집 (/home), /송금 (/send), /순위 (/rank), 관리자 /관리 (/admin)
 // 한글 이름이 등록되지 않으면 영어 이름만 쓰게 돼요. 영어 이름은 항상 등록해요.
 import { CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, system, } from "@minecraft/server";
 import { addMoney, getMoney, trySpend } from "./money.js";
+import { addLog } from "./log.js";
 import { won } from "./util/format.js";
 const NAMESPACE = "econ";
 /** 실제로 등록된 명령어 이름 (가이드북에 보여줘요) */
@@ -9,9 +10,11 @@ export const commandNames = {
     home: "/home",
     send: "/send",
     rank: "/rank",
+    admin: "/admin",
     koreanHome: false,
     koreanSend: false,
     koreanRank: false,
+    koreanAdmin: false,
 };
 function tryRegister(reg, cmd, cb) {
     try {
@@ -89,8 +92,25 @@ export function registerCommands(reg, handlers) {
     };
     commandNames.koreanRank = tryRegister(reg, { ...rankBase, name: `${NAMESPACE}:순위` }, rankCb);
     tryRegister(reg, { ...rankBase, name: `${NAMESPACE}:rank` }, rankCb);
+    // /관리 (방장·운영자만) ----------------------------------------
+    const adminCb = (origin) => {
+        const player = playerOf(origin);
+        if (!player)
+            return { status: CustomCommandStatus.Failure, message: "플레이어만 쓸 수 있어요." };
+        system.run(() => handlers.openAdmin(player));
+        return { status: CustomCommandStatus.Success };
+    };
+    const adminBase = {
+        description: "관리자 메뉴 (방장·운영자만): 돈, 거래 기록, 땅, 스폰 복구",
+        permissionLevel: CommandPermissionLevel.GameDirectors,
+        cheatsRequired: false,
+    };
+    commandNames.koreanAdmin = tryRegister(reg, { ...adminBase, name: `${NAMESPACE}:관리` }, adminCb);
+    tryRegister(reg, { ...adminBase, name: `${NAMESPACE}:admin` }, adminCb);
     if (commandNames.koreanHome)
         commandNames.home = "/집";
+    if (commandNames.koreanAdmin)
+        commandNames.admin = "/관리";
     if (commandNames.koreanRank)
         commandNames.rank = "/순위";
     if (commandNames.koreanSend)
@@ -120,6 +140,7 @@ function transfer(from, to, amount) {
         return;
     }
     addMoney(to.id, amount);
+    addLog("송금", [from.name, to.name], `${from.name} → ${to.name} ${won(amount)}`);
     from.sendMessage(`§a${to.name}님에게 ${won(amount)}을 보냈어요. §7(남은 돈 ${won(getMoney(from.id))})`);
     to.sendMessage(`§a${from.name}님이 ${won(amount)}을 보냈어요. §7(보유 ${won(getMoney(to.id))})`);
 }
