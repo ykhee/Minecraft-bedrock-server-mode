@@ -6,7 +6,7 @@ import java.util.Map;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-/** 돈: 정수만, 절대 음수가 되지 않아요. 플레이어 UUID별로 저장해요 */
+/** 돈: 정수만. 거래로는 음수가 되지 않아요 (관리자가 뺄 때만 음수가 될 수 있어요). 플레이어 UUID별로 저장해요 */
 public final class Money {
     private Money() {}
 
@@ -16,11 +16,12 @@ public final class Money {
 
     public static long get(String playerId) {
         Long v = State.get().money.get(playerId);
-        return v == null ? 0 : Math.max(0, v);
+        return v == null ? 0 : v;
     }
 
+    /** 잔액을 정해요. 음수는 관리자가 돈을 뺄 때만 생겨요 (거래로는 음수가 되지 않아요) */
     public static void set(String playerId, long amount) {
-        State.get().money.put(playerId, Math.max(0, amount));
+        State.get().money.put(playerId, amount);
         State.markDirty();
     }
 

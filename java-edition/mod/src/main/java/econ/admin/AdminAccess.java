@@ -14,6 +14,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.scores.PlayerTeam;
 
 /**
@@ -71,6 +72,12 @@ public final class AdminAccess {
         for (ServerPlayer p : EconMod.players()) {
             String name = Money.name(p);
             String key = name.toLowerCase();
+            // /tag로 붙인 econ_admin 태그를 '관리자' 태그로 바꿔요 (목록에 없는 사람이면 지우기만 해요)
+            if (p.entityTags().contains(Config.GRANT_TAG)) {
+                p.removeTag(Config.GRANT_TAG);
+                if (AdminRules.nameIn(Config.ADMIN_NAMES, name)) p.addTag(Config.ADMIN_TAG);
+                else Log.add("관리자", List.of(name), "관리자 목록에 없는 " + name + "의 관리자 태그를 지움");
+            }
             AdminRules.Decision d = AdminRules.decide(AdminRules.nameIn(Config.ADMIN_NAMES, name), p.entityTags().contains(Config.ADMIN_TAG), states.get(key));
             if (d.tag() == AdminRules.TagAction.ADD) p.addTag(Config.ADMIN_TAG);
             else if (d.tag() == AdminRules.TagAction.REMOVE) p.removeTag(Config.ADMIN_TAG);
@@ -79,7 +86,10 @@ public final class AdminAccess {
                 else states.remove(key);
                 State.markDirty();
             }
-            showLabel(p, isAdmin(p));
+            boolean admin = isAdmin(p);
+            showLabel(p, admin);
+            // 관리자가 아닌 사람은 크리에이티브 모드를 쓸 수 없어요 (운영자여도요)
+            if (!admin && p.gameMode() == GameType.CREATIVE && p.setGameMode(GameType.SURVIVAL)) creativeBlocked(p);
             switch (d.event()) {
                 case NOT_LISTED -> Log.add("관리자", List.of(name), "관리자 목록에 없는 " + name + "의 관리자 태그를 지움");
                 case GRANTED -> Log.add("관리자", List.of(name), name + "이(가) 관리자가 됨");
@@ -110,6 +120,11 @@ public final class AdminAccess {
         PlayerTeam now = board.getPlayersTeam(who);
         if (admin && now != team) board.addPlayerToTeam(who, team);
         else if (!admin && now == team) board.removePlayerFromTeam(who, team);
+    }
+
+    /** 크리에이티브 모드를 막았을 때 알려 줘요 */
+    public static void creativeBlocked(ServerPlayer p) {
+        p.sendSystemMessage(Ui.text("§c크리에이티브 모드는 관리자만 쓸 수 있어요."));
     }
 
     public static void setup() {

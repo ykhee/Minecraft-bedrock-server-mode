@@ -7,7 +7,11 @@ public final class Config {
     private Config() {}
 
     /** 이 태그가 있고 ADMIN_NAMES에 있는 사람은 땅·스폰 보호를 받지 않고, /관리 메뉴와 관리자 가이드북을 써요 (/tag 명령어로 붙여요) */
-    public static final String ADMIN_TAG = "econ_admin";
+    public static final String ADMIN_TAG = "관리자";
+
+    /** 관리자로 만들 때 /tag로 붙이는 태그 (자바 /tag는 한글을 받지 않아요). 1초 안에 ADMIN_TAG로 바뀌어서
+     *  태그 목록(/tag 닉네임 list)에는 '관리자'로 보여요. 목록에 없는 사람이면 그냥 지워져요 */
+    public static final String GRANT_TAG = "econ_admin";
 
     /** 관리자가 될 수 있는 닉네임 (대소문자 구분 없음). 여기 없는 사람에게 붙은 태그는 1초 안에 지워져요 */
     public static final List<String> ADMIN_NAMES = List.of("Ykhee0215");

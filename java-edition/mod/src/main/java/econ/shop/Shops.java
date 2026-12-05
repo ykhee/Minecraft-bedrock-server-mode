@@ -62,8 +62,13 @@ public final class Shops {
     /** 이 아이템 1개를 팔 때 받는 돈 (팔 수 없으면 -1) */
     public static long unitSellPrice(ItemStack s) {
         if (s.isEmpty()) return -1;
-        // 특별 아이템(종이·책으로 만든 것)은 팔 수 없어요
-        if (!EconItems.idOf(s).equals(Ids.of(s))) return -1;
+        String econ = EconItems.idOf(s);
+        if (!econ.equals(Ids.of(s))) {
+            // 특별 아이템(종이·책으로 만든 것)은 팔 수 없어요. 가이드북 3권만 0원에 팔 수 있어요 (관리자 가이드북은 안 돼요)
+            if (!econ.startsWith("econ:guide_") || econ.equals(Prices.ADMIN_GUIDE_ID)) return -1;
+            Prices.SellEntry g = Prices.findSell(econ);
+            return g == null ? -1 : g.sell;
+        }
         Prices.SellEntry e = Prices.findSell(Ids.of(s));
         if (e == null) return -1;
         return Valuation.sellPrice(e.sell, conditionOf(s), Prices.ENCHANT_BONUS_PER_LEVEL);
@@ -255,13 +260,13 @@ public final class Shops {
         for (int i = 0; i < cat.items.size(); i++) order.put(cat.items.get(i).id, i);
         Map<String, Offer> map = new LinkedHashMap<>();
         for (ItemStack s : Inv.main(p)) {
-            if (s.isEmpty() || !order.containsKey(Ids.of(s))) continue;
+            if (s.isEmpty() || !order.containsKey(EconItems.idOf(s))) continue;
             long unit = unitSellPrice(s);
             if (unit < 0) continue;
-            String key = Ids.of(s) + "|" + unit;
+            String key = EconItems.idOf(s) + "|" + unit;
             Offer o = map.get(key);
             if (o != null) map.put(key, new Offer(key, o.id, o.name, unit, o.count + s.getCount(), o.detail, o.icon));
-            else map.put(key, new Offer(key, Ids.of(s), Prices.findSell(Ids.of(s)).name, unit, s.getCount(), describe(s), s.copyWithCount(1)));
+            else map.put(key, new Offer(key, EconItems.idOf(s), Prices.findSell(EconItems.idOf(s)).name, unit, s.getCount(), describe(s), s.copyWithCount(1)));
         }
         List<Offer> out = new ArrayList<>(map.values());
         out.sort((a, b) -> {
@@ -360,7 +365,7 @@ public final class Shops {
                     p.sendSystemMessage(Ui.text("§c인벤토리가 바뀌어서 팔지 못했어요. 다시 골라 주세요."));
                     return;
                 }
-                Sold r = sellMatching(p, (s, unit) -> Ids.of(s).equals(offer.id) && unit == offer.unit, qty);
+                Sold r = sellMatching(p, (s, unit) -> EconItems.idOf(s).equals(offer.id) && unit == offer.unit, qty);
                 if (r.sold > 0) Log.add("판매", List.of(Money.name(p)), Money.name(p) + ": " + offer.name + " " + Format.comma(r.sold) + "개 +" + Format.won(r.earned));
                 p.sendSystemMessage(Ui.text("§a" + offer.name + " " + Format.comma(r.sold) + "개를 " + Format.won(r.earned) + "에 팔았어요. §7(보유 "
                     + Format.won(Money.get(Money.id(p))) + ")"));
@@ -387,7 +392,7 @@ public final class Shops {
             }
             Set<String> ids = new HashSet<>();
             for (Prices.SellEntry e : cat.items) ids.add(e.id);
-            Sold r = sellMatching(p, (s, unit) -> ids.contains(Ids.of(s)), Integer.MAX_VALUE);
+            Sold r = sellMatching(p, (s, unit) -> ids.contains(EconItems.idOf(s)), Integer.MAX_VALUE);
             if (r.sold > 0) Log.add("판매", List.of(Money.name(p)), Money.name(p) + ": " + cat.name + " 모두 팔기 " + Format.comma(r.sold) + "개 +" + Format.won(r.earned));
             p.sendSystemMessage(Ui.text("§a" + cat.name + " 분류 물건 " + Format.comma(r.sold) + "개를 " + Format.won(r.earned) + "에 팔았어요. §7(보유 "
                 + Format.won(Money.get(Money.id(p))) + ")"));

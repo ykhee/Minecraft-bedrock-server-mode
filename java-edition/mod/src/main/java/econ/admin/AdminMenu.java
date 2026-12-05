@@ -24,11 +24,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * 관리자 메뉴 (/관리, /admin): 관리자만 열 수 있어요. 관리자가 아니면 아무 일도 일어나지 않아요.
- * 돈 관리 · 거래 기록 · 땅 관리 · 스폰·상점 복구 · 관리자 권한(ADMIN_REMOVERS에 있는 사람만)
+ * 돈 관리 · 거래 기록 · 땅 관리 · 스폰·상점 복구 · 크리에이티브 모드 · 관리자 권한(ADMIN_REMOVERS에 있는 사람만)
  */
 public final class AdminMenu {
     private AdminMenu() {}
@@ -117,8 +118,8 @@ public final class AdminMenu {
                     return;
                 }
                 long cur = Money.get(who.id);
-                long after = sel == 0 ? cur + amount : sel == 1 ? Math.max(0, cur - amount) : amount;
-                String note = sel == 1 && amount > cur ? "\n§7(잔액이 모자라서 " + Format.won(cur) + "만 빼요)" : "";
+                long after = sel == 0 ? cur + amount : sel == 1 ? cur - amount : amount;
+                String note = sel == 1 && after < 0 ? "\n§c(잔액이 음수가 돼요. 돈이 0원 이상이 될 때까지 살 수도, 보낼 수도 없어요)" : "";
                 Ui.confirm(admin, "확인", who.name + ": " + Format.won(cur) + " → §e" + Format.won(after) + note, "§2바꾸기", ok -> {
                     if (!ok) {
                         back.run();
@@ -126,7 +127,7 @@ public final class AdminMenu {
                     }
                     long now = Money.get(who.id);
                     if (sel == 0) Money.add(who.id, amount);
-                    else Money.set(who.id, sel == 1 ? Math.max(0, now - amount) : amount);
+                    else Money.set(who.id, sel == 1 ? now - amount : amount);
                     long result = Money.get(who.id);
                     long diff = result - now;
                     Log.add("관리자", List.of(Money.name(admin), who.name), Money.name(admin) + "이(가) " + who.name + " 돈 " + action + ": "
@@ -334,6 +335,15 @@ public final class AdminMenu {
         });
     }
 
+    // ── 게임 모드 ───────────────────────────────────────────────
+
+    /** 관리자 본인의 크리에이티브 ↔ 서바이벌 (치트 없이도 돼요) */
+    private static void toggleCreative(ServerPlayer admin) {
+        boolean creative = admin.gameMode() == GameType.CREATIVE;
+        admin.setGameMode(creative ? GameType.SURVIVAL : GameType.CREATIVE);
+        admin.sendSystemMessage(Ui.text(creative ? "§e서바이벌 모드로 바꿨어요." : "§e크리에이티브 모드로 바꿨어요."));
+    }
+
     // ── 메인 메뉴 ───────────────────────────────────────────────
 
     /** /관리 명령어. 관리자가 아니면 아무 일도 일어나지 않아요 */
@@ -345,6 +355,8 @@ public final class AdminMenu {
             Button.of(Items.WRITABLE_BOOK, "§f거래 기록"),
             Button.of(Items.GRASS_BLOCK, "§f땅 관리"),
             Button.of(Items.STONE_BRICKS, "§f스폰·상점 복구")));
+        boolean creative = admin.gameMode() == GameType.CREATIVE;
+        bs.add(creative ? Button.of(Items.IRON_SWORD, "§f서바이벌 모드로 바꾸기") : Button.of(Items.COMMAND_BLOCK, "§f크리에이티브 모드로 바꾸기"));
         if (remover) bs.add(Button.of(Items.NETHER_STAR, "§f관리자 권한"));
         bs.add(Button.of(Items.BARRIER, "§7닫기"));
         Ui.menu(admin, TITLE, "관리자만 열 수 있는 메뉴예요.", bs, sel -> {
@@ -354,7 +366,8 @@ public final class AdminMenu {
                 case 1 -> logMenu(admin);
                 case 2 -> landsMenu(admin);
                 case 3 -> repairMenu(admin);
-                case 4 -> {
+                case 4 -> toggleCreative(admin);
+                case 5 -> {
                     if (remover) accessMenu(admin);
                 }
                 default -> { }

@@ -1,4 +1,4 @@
-// 돈: 정수만, 절대 음수가 되지 않아요. 플레이어 ID별로 월드에 저장해요.
+// 돈: 정수만. 거래로는 음수가 되지 않아요 (관리자가 뺄 때만 음수가 될 수 있어요). 플레이어 ID별로 월드에 저장해요.
 import { system, world } from "@minecraft/server";
 import { PROP } from "./config.js";
 import { won } from "./util/format.js";
@@ -6,10 +6,11 @@ export function getMoney(playerId) {
     const v = world.getDynamicProperty(PROP.money(playerId));
     if (typeof v !== "number" || !isFinite(v))
         return 0;
-    return Math.max(0, Math.floor(v));
+    return Math.floor(v);
 }
+/** 잔액을 정해요. 음수는 관리자가 돈을 뺄 때만 생겨요 (거래로는 음수가 되지 않아요) */
 export function setMoney(playerId, amount) {
-    world.setDynamicProperty(PROP.money(playerId), Math.max(0, Math.round(amount)));
+    world.setDynamicProperty(PROP.money(playerId), Math.round(amount));
 }
 /** 돈을 더해요 (amount는 0 이상). 더한 뒤 잔액을 돌려줘요. */
 export function addMoney(playerId, amount) {

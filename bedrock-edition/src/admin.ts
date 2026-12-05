@@ -1,6 +1,6 @@
 // 관리자 메뉴 (/관리, /admin): econ_admin 태그가 있는 사람만 열 수 있어요. 태그가 없으면 아무 일도 일어나지 않아요.
-// 돈 관리 · 거래 기록 · 땅 관리 · 스폰·상점 복구 · 관리자 권한(ADMIN_REMOVERS에 있는 사람만)
-import { Player, world } from "@minecraft/server";
+// 돈 관리 · 거래 기록 · 땅 관리 · 스폰·상점 복구 · 크리에이티브 모드 · 관리자 권한(ADMIN_REMOVERS에 있는 사람만)
+import { GameMode, Player, world } from "@minecraft/server";
 import { adminEntries, canRemoveAdmins, isEconAdmin, removeAdmin } from "./adminAccess.js";
 import { PROP } from "./config.js";
 import { LAND_REFUND_RATE } from "./data/prices.js";
@@ -80,13 +80,13 @@ async function moneyOf(admin: Player, who: Known): Promise<void> {
   const amount = await askWon(admin, `${who.name} 돈 ${action}`, sel === 2 ? "얼마로 정할까요? (원)" : `얼마를 ${action === "주기" ? "줄까요" : "뺄까요"}? (원)`, sel === 2 ? 0 : 1);
   if (amount === undefined) return;
   const cur = getMoney(who.id);
-  const after = sel === 0 ? cur + amount : sel === 1 ? Math.max(0, cur - amount) : amount;
-  const note = sel === 1 && amount > cur ? `\n§7(잔액이 모자라서 ${won(cur)}만 빼요)` : "";
+  const after = sel === 0 ? cur + amount : sel === 1 ? cur - amount : amount;
+  const note = sel === 1 && after < 0 ? "\n§c(잔액이 음수가 돼요. 돈이 0원 이상이 될 때까지 살 수도, 보낼 수도 없어요)" : "";
   const ok = await confirm(admin, "확인", `${who.name}: ${won(cur)} → §e${won(after)}${note}`, "§2바꾸기");
   if (!ok) return;
   const now = getMoney(who.id);
   if (sel === 0) addMoney(who.id, amount);
-  else setMoney(who.id, sel === 1 ? Math.max(0, now - amount) : amount);
+  else setMoney(who.id, sel === 1 ? now - amount : amount);
   const result = getMoney(who.id);
   const diff = result - now;
   addLog("관리자", [admin.name, who.name], `${admin.name}이(가) ${who.name} 돈 ${action}: ${won(now)} → ${won(result)}`);
@@ -273,6 +273,15 @@ async function accessMenu(admin: Player): Promise<void> {
   }
 }
 
+// ── 게임 모드 ───────────────────────────────────────────────────
+
+/** 관리자 본인의 크리에이티브 ↔ 서바이벌 (치트 없이도 돼요) */
+function toggleCreative(admin: Player): void {
+  const creative = admin.getGameMode() === GameMode.Creative;
+  admin.setGameMode(creative ? GameMode.Survival : GameMode.Creative);
+  admin.sendMessage(creative ? "§e서바이벌 모드로 바꿨어요." : "§e크리에이티브 모드로 바꿨어요.");
+}
+
 // ── 메인 메뉴 ───────────────────────────────────────────────────
 
 export function openAdmin(admin: Player): void {
@@ -281,13 +290,23 @@ export function openAdmin(admin: Player): void {
     for (;;) {
       if (!admin.isValid || !isEconAdmin(admin)) return;
       const remover = canRemoveAdmins(admin);
-      const items = ["돈 관리", "거래 기록", "땅 관리", "스폰·상점 복구", ...(remover ? ["관리자 권한"] : []), "§7닫기"];
+      const creative = admin.getGameMode() === GameMode.Creative;
+      const items = [
+        "돈 관리",
+        "거래 기록",
+        "땅 관리",
+        "스폰·상점 복구",
+        creative ? "서바이벌 모드로 바꾸기" : "크리에이티브 모드로 바꾸기",
+        ...(remover ? ["관리자 권한"] : []),
+        "§7닫기",
+      ];
       const sel = await menu(admin, TITLE, "관리자만 열 수 있는 메뉴예요.", items);
       if (sel === 0) await moneyMenu(admin);
       else if (sel === 1) await logMenu(admin);
       else if (sel === 2) await landsMenu(admin);
       else if (sel === 3) await repairMenu(admin);
-      else if (sel === 4 && remover) await accessMenu(admin);
+      else if (sel === 4) toggleCreative(admin);
+      else if (sel === 5 && remover) await accessMenu(admin);
       else return;
       if (!admin.isValid) return;
     }

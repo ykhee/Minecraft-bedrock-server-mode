@@ -1,8 +1,8 @@
 // 관리자 목록: config.ts의 ADMIN_NAMES(관리자가 될 수 있는 사람), ADMIN_REMOVERS(관리자 권한을 없앨 수 있는 사람)
 // 운영자 친구가 /tag로 자기에게 태그를 붙여도 목록에 없으면 지워지고,
 // 관리자의 태그를 /tag로 빼도 다시 붙어요. 권한은 /관리 → 관리자 권한에서만 뺄 수 있어요.
-import { system, world } from "@minecraft/server";
-import { ADMIN_NAMES, ADMIN_REMOVERS, ADMIN_TAG, PROP } from "./config.js";
+import { GameMode, system, world } from "@minecraft/server";
+import { ADMIN_NAMES, ADMIN_REMOVERS, ADMIN_TAG, GRANT_TAG, PROP } from "./config.js";
 import { addLog } from "./log.js";
 import { decideAdmin, nameIn } from "./util/adminRules.js";
 function loadStates() {
@@ -82,6 +82,14 @@ function syncAccess() {
     for (const p of world.getAllPlayers()) {
         try {
             const key = p.name.toLowerCase();
+            // /tag로 붙인 econ_admin 태그를 '관리자' 태그로 바꿔요 (목록에 없는 사람이면 지우기만 해요)
+            if (p.hasTag(GRANT_TAG)) {
+                p.removeTag(GRANT_TAG);
+                if (nameIn(ADMIN_NAMES, p.name))
+                    p.addTag(ADMIN_TAG);
+                else
+                    addLog("관리자", [p.name], `관리자 목록에 없는 ${p.name}의 관리자 태그를 지움`);
+            }
             const d = decideAdmin(nameIn(ADMIN_NAMES, p.name), p.hasTag(ADMIN_TAG), states[key]);
             if (d.tag === "add")
                 p.addTag(ADMIN_TAG);
@@ -94,7 +102,13 @@ function syncAccess() {
                     delete states[key];
                 changed = true;
             }
-            showLabel(p, isEconAdmin(p));
+            const admin = isEconAdmin(p);
+            showLabel(p, admin);
+            // 관리자가 아닌 사람은 크리에이티브 모드를 쓸 수 없어요 (운영자여도요)
+            if (!admin && p.getGameMode() === GameMode.Creative) {
+                p.setGameMode(GameMode.Survival);
+                p.sendMessage(CREATIVE_BLOCKED);
+            }
             if (d.event === "not_listed")
                 addLog("관리자", [p.name], `관리자 목록에 없는 ${p.name}의 관리자 태그를 지움`);
             else if (d.event === "granted")
@@ -109,6 +123,18 @@ function syncAccess() {
     if (changed)
         saveStates(states);
 }
+export const CREATIVE_BLOCKED = "§c크리에이티브 모드는 관리자만 쓸 수 있어요.";
 export function setupAdminAccess() {
     system.runInterval(syncAccess, 20);
+    // /gamemode 등으로 크리에이티브 모드로 바꾸려 하면 막아요 (관리자만 돼요)
+    world.beforeEvents.playerGameModeChange.subscribe((ev) => {
+        if (ev.toGameMode !== GameMode.Creative || isEconAdmin(ev.player))
+            return;
+        ev.cancel = true;
+        const p = ev.player;
+        system.run(() => {
+            if (p.isValid)
+                p.sendMessage(CREATIVE_BLOCKED);
+        });
+    });
 }
