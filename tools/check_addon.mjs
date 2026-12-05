@@ -223,6 +223,26 @@ for (const dep of bpMan.dependencies.filter((d) => d.module_name)) {
 }
 ok("매니페스트 확인");
 
+// 관리자 기능(/관리, econ_admin)은 게임 안 어디에도 보이면 안 돼요: 가이드북이 만드는 글, 아이템·NPC
+// 이름·설명, 언어 파일을 모두 뒤져서 혹시라도 들어갔는지 확인해요.
+const FORBIDDEN = [/econ_admin/, /관리자/, /GameDirectors/];
+function scanText(file, text) {
+  for (const re of FORBIDDEN) {
+    if (re.test(text)) fail(`${rel(file)}에 관리자 관련 글자(${re})가 있어요 (게임 안에 보이면 안 돼요).`);
+  }
+}
+const GUIDEBOOK_JS = path.join(BP, "scripts/items/guidebooks.js");
+if (fs.existsSync(GUIDEBOOK_JS)) scanText(GUIDEBOOK_JS, fs.readFileSync(GUIDEBOOK_JS, "utf8"));
+for (const lang of docs.get(path.join(RP, "texts/languages.json")) ?? []) {
+  const file = path.join(RP, "texts", lang + ".lang");
+  if (fs.existsSync(file)) scanText(file, fs.readFileSync(file, "utf8"));
+}
+for (const dir of [path.join(BP, "items"), path.join(BP, "entities")]) {
+  if (!fs.existsSync(dir)) continue;
+  for (const f of walk(dir)) if (f.endsWith(".json")) scanText(f, fs.readFileSync(f, "utf8"));
+}
+ok("관리자 기능이 게임 안 글자에 없는지 확인");
+
 if (errors > 0) {
   console.error(`\n문제 ${errors}개`);
   process.exit(1);
