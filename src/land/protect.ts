@@ -34,18 +34,14 @@ import {
 import { allLands, getLand, zoneAt } from "./store.js";
 import { LAND_TICKET_ID } from "./ticket.js";
 
-import { ADMIN_TAG } from "../config.js";
+import { isEconAdmin } from "../adminAccess.js";
 
 const OVERWORLD = "minecraft:overworld";
 const TNT = "minecraft:tnt";
 const TNT_CART = "minecraft:tnt_minecart";
 
 function isAdmin(p: Player): boolean {
-  try {
-    return p.hasTag(ADMIN_TAG);
-  } catch {
-    return false;
-  }
+  return isEconAdmin(p);
 }
 
 function zoneOfEntity(e: Entity): Zone {

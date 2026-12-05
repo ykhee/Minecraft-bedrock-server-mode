@@ -1,7 +1,8 @@
 // 관리자 메뉴 (/관리, /admin): econ_admin 태그가 있는 사람만 열 수 있어요. 태그가 없으면 아무 일도 일어나지 않아요.
-// 돈 관리 · 거래 기록 · 땅 관리 · 스폰·상점 복구
+// 돈 관리 · 거래 기록 · 땅 관리 · 스폰·상점 복구 · 관리자 권한(ADMIN_REMOVERS에 있는 사람만)
 import { Player, world } from "@minecraft/server";
-import { ADMIN_TAG, PROP } from "./config.js";
+import { adminEntries, canRemoveAdmins, isEconAdmin, removeAdmin } from "./adminAccess.js";
+import { PROP } from "./config.js";
 import { LAND_REFUND_RATE } from "./data/prices.js";
 import { boundingRect } from "./land/geometry.js";
 import { centerText, infoText, showBorder } from "./land/home.js";
@@ -240,32 +241,53 @@ async function repairMenu(admin: Player): Promise<void> {
   }
 }
 
-// ── 메인 메뉴 ───────────────────────────────────────────────────
+// ── 관리자 권한 ─────────────────────────────────────────────────
 
-export function isEconAdmin(player: Player): boolean {
-  try {
-    return player.hasTag(ADMIN_TAG);
-  } catch {
-    return false;
+async function accessMenu(admin: Player): Promise<void> {
+  for (;;) {
+    if (!canRemoveAdmins(admin)) return;
+    const list = adminEntries();
+    const sel = await menu(
+      admin,
+      `${TITLE} - 관리자 권한`,
+      "관리자가 될 수 있는 사람이에요. 관리자인 사람을 고르면 권한을 뺄 수 있어요.",
+      [...list.map((e) => `${e.name}\n§8${e.isAdmin ? "§a관리자" : "관리자 아님"}${e.online ? " · 접속 중" : ""}`), "§7뒤로"],
+    );
+    if (sel === undefined || sel >= list.length) return;
+    const who = list[sel];
+    if (!who.isAdmin) {
+      await notice(admin, `${TITLE} - ${who.name}`, "지금 관리자가 아니에요.");
+      continue;
+    }
+    const ok = await confirm(
+      admin,
+      `${who.name} 관리자 권한 빼기`,
+      (who.name.toLowerCase() === admin.name.toLowerCase() ? "§c나 자신§r의 관리자 권한을 빼요. 이 메뉴도 바로 닫혀요.\n" : "") +
+        (who.online ? "바로 빠져요." : "지금 접속하지 않았어요. 다음에 접속하면 빠져요."),
+      "§c빼기",
+    );
+    if (!ok) continue;
+    removeAdmin(admin, who.name);
+    admin.sendMessage(`§e${who.name}의 관리자 권한을 뺐어요.`);
+    if (!admin.isValid || !isEconAdmin(admin)) return;
   }
 }
+
+// ── 메인 메뉴 ───────────────────────────────────────────────────
 
 export function openAdmin(admin: Player): void {
   if (!admin.isValid || !isEconAdmin(admin)) return;
   runExclusive(admin, async () => {
     for (;;) {
       if (!admin.isValid || !isEconAdmin(admin)) return;
-      const sel = await menu(admin, TITLE, "econ_admin 태그가 있는 사람만 열 수 있는 메뉴예요.", [
-        "돈 관리",
-        "거래 기록",
-        "땅 관리",
-        "스폰·상점 복구",
-        "§7닫기",
-      ]);
+      const remover = canRemoveAdmins(admin);
+      const items = ["돈 관리", "거래 기록", "땅 관리", "스폰·상점 복구", ...(remover ? ["관리자 권한"] : []), "§7닫기"];
+      const sel = await menu(admin, TITLE, "관리자만 열 수 있는 메뉴예요.", items);
       if (sel === 0) await moneyMenu(admin);
       else if (sel === 1) await logMenu(admin);
       else if (sel === 2) await landsMenu(admin);
       else if (sel === 3) await repairMenu(admin);
+      else if (sel === 4 && remover) await accessMenu(admin);
       else return;
       if (!admin.isValid) return;
     }

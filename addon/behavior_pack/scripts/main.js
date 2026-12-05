@@ -1,6 +1,7 @@
 // 경제 서버 애드온 시작점
 import { system, world } from "@minecraft/server";
 import { openAdmin } from "./admin.js";
+import { setupAdminAccess } from "./adminAccess.js";
 import { setupAdminGuide } from "./adminGuide.js";
 import { registerCommands } from "./commands.js";
 import { PROP } from "./config.js";
@@ -54,6 +55,7 @@ world.afterEvents.worldLoad.subscribe(() => {
     setupReturnTickets();
     setupDeathHandling();
     setupGuidebooks();
+    setupAdminAccess();
     setupAdminGuide();
     setupLandTicket();
     setupHomes();

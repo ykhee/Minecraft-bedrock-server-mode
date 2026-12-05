@@ -2,7 +2,7 @@
 // 다른 사람 손에 들어가면 지우고, 바닥에 떨어지면 바로 없애고, 이 책이 든 상자·수레 등은 아무도 열 수 없어요.
 // 태그를 붙이는 방법은 책에 넣지 않아요 (GitHub 문서에만 있어요).
 import { Block, BlockComponentTypes, Container, Entity, EntityComponentTypes, ItemStack, Player, system, world } from "@minecraft/server";
-import { isEconAdmin } from "./admin.js";
+import { isEconAdmin } from "./adminAccess.js";
 import { ADMIN_TAG } from "./config.js";
 import { ADMIN_GUIDE_ID, LAND_REFUND_RATE } from "./data/prices.js";
 import { Section, showToc } from "./items/guidebooks.js";
@@ -24,7 +24,8 @@ function sections(): Section[] {
             [
               "§l/관리§r  §7(안 되면 /admin 또는 /econ:관리)",
               "",
-              `${ADMIN_TAG} 태그가 있는 사람만 메뉴가 열려요.`,
+              "관리자만 메뉴가 열려요.",
+              "관리자 = 이 서버의 관리자 목록에 있고 태그도 있는 사람이에요.",
               "명령어 이름은 모두의 명령어 목록에 보이지만, 태그가 없는 사람이 쓰면 아무 일도 일어나지 않아요.",
               "치트는 필요 없어요.",
             ].join("\n"),
@@ -75,19 +76,37 @@ function sections(): Section[] {
               "  스폰지역 안에 있던 사람은 광장 가운데로 옮겨져요.",
             ].join("\n"),
         },
+        {
+          title: "관리자 권한",
+          body: () =>
+            [
+              "관리자 권한을 뺄 수 있는 사람에게만 이 메뉴가 보여요.",
+              "",
+              "- 관리자가 될 수 있는 사람의 목록과 지금 관리자인지가 나와요.",
+              "- 관리자를 고르면 권한을 뺄 수 있어요. 나 자신도 뺄 수 있어요.",
+              "- 접속하지 않은 사람은 다음에 접속할 때 빠져요.",
+              "",
+              "관리자 권한은 §l이 메뉴로만§r 뺄 수 있어요.",
+              "다른 방법으로 태그가 빠지면 1초 안에 다시 생겨요.",
+            ].join("\n"),
+        },
       ],
     },
     {
       title: `${ADMIN_TAG} 권한`,
       body: () =>
         [
-          `§l${ADMIN_TAG} 태그가 있으면§r`,
+          `§l관리자 목록에 있고 ${ADMIN_TAG} 태그가 있으면§r`,
           "",
           "- /관리 메뉴를 쓸 수 있어요.",
           "- 스폰지역과 모든 땅에서 보호를 받지 않아요:",
           "  블록 부수기·놓기, 상자·문·버튼 등 사용, 양동이,",
           "  동물·주민·갑옷 거치대 공격, 떨어진 아이템 줍기",
-          "- 이 관리자 가이드북이 저절로 생겨요. 태그가 없어지면 사라져요.",
+          "- 이 관리자 가이드북이 저절로 생겨요. 권한이 없어지면 사라져요.",
+          "",
+          "§l관리자 목록§r",
+          "- 목록에 없는 사람에게 태그가 붙으면 1초 안에 지워져요.",
+          "- 관리자의 태그가 /관리 메뉴가 아닌 방법으로 빠지면 다시 붙어요.",
           "",
           "§l그대로인 것§r",
           "- PvP 규칙 (스폰지역·남의 땅 PvP는 똑같이 막혀요)",
