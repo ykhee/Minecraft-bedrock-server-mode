@@ -53,10 +53,11 @@ function isGround(block: Block): boolean {
 
 function findFloor(dim: Dimension): number {
   const min = dim.heightRange.min;
-  let b = dim.getTopmostBlock({ x: 0, z: 0 });
-  while (b && b.y > min) {
-    if (isGround(b)) return b.y;
-    b = b.below();
+  // 하늘 끝에서 내려오며 처음 만나는 공기가 아닌 블록부터 살펴봐요 (물도 포함)
+  for (let y = dim.heightRange.max - 1; y > min; y--) {
+    const b = dim.getBlock({ x: 0, y, z: 0 });
+    if (!b || b.isAir) continue;
+    if (isGround(b)) return b.y; // 물이면 수면 블록의 높이가 그대로 바닥 높이가 돼요
   }
   return 64;
 }
